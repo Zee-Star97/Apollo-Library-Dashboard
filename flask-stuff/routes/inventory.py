@@ -1,3 +1,10 @@
+from flask import Blueprint, request, jsonify
+from ..app import db
+from ..models.book import Book
+from flask_jwt_extended import jwt_required, get_jwt_identity
+
+#Creating a blueprint for inventory routes
+inventory_bp = Blueprint('inventory', __name__)
 
 #Creating the first function to list current books
 @inventory_bp.route('/books', methods=['GET'])

@@ -1,4 +1,4 @@
-from app import db
+from ..app import db
 
 #Creating the User class for the database to allow user entries and logins
 class User(db.Model):
