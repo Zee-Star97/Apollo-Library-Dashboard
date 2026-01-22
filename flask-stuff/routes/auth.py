@@ -30,7 +30,7 @@ def login():
         hashed_pw = hashlib.sha256(data['password'].encode()).hexdigest()
         user = User.query.filter_by(email=data['email'], password=hashed_pw).first()
         if user:
-            token = create_access_token(identity={'id': user.id, 'role': user.role})
+            token = create_access_token(identity=str(user.id), additional_claims={'role': str(user.role)})
             return jsonify(token=token)
         return jsonify(message='Invalid credentials'), 401
     return jsonify(message="Credentials Incomplete"), 400
@@ -38,8 +38,8 @@ def login():
 @auth_bp.route('/profile', methods=['GET'])
 @jwt_required()
 def profile():
-    identity = get_jwt_identity()
-    user = User.query.get(identity['id'])
+    user_id = get_jwt_identity()
+    user = User.query.get(user_id)
 
     if not user:
         return jsonify("User not found"), 404
