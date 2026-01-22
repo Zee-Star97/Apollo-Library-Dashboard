@@ -1,7 +1,10 @@
 #Importing necessary libraries and modules
 from flask import Flask
+from extensions import db
 from flask_sqlalchemy import SQLAlchemy
 from flask_jwt_extended import JWTManager
+from routes.auth import auth_bp
+from routes.inventory import inventory_bp
 
 #Configuring the app setup
 app = Flask(__name__)
@@ -9,11 +12,10 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///library.db'
 app.config['JWT_SECRET_KEY'] = 'bananas'
 
 #Initialising the database and token managers
-db = SQLAlchemy(app)
+db.init_app(app)
 jwt = JWTManager(app)
 
-from routes.auth import auth_bp
-from routes.inventory import inventory_bp
+
 
 app.register_blueprint(auth_bp, url_prefix='/api/auth')
 app.register_blueprint(inventory_bp, url_prefix='/api/inventory')
