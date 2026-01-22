@@ -1,4 +1,4 @@
-from app import db
+from extensions import db
 
 #Creating a model for Book Categories
 class Category(db.Model):
