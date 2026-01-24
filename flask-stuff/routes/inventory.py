@@ -10,9 +10,21 @@ inventory_bp = Blueprint('inventory', __name__)
 @inventory_bp.route('/books', methods=['GET'])
 @jwt_required()
 def list_books():
+    #YAML documentation for flasgger
     """
     List all books
     ---
+    parameters:
+      - name: Authorization
+        in: header
+        type: string
+        required: true
+        description: 'Authorization header token required for access. Format: "Authorization: Bearer <token>"'
+      - name: id
+        in: query
+        type: integer
+        required: false
+        description: The unique ID of the book
     responses:
         200:
             description: A list of books
@@ -26,7 +38,19 @@ def list_books():
                             type: string
                         author:
                             type: string
+        401:
+            description: Unauthorised Access.
     """
+    book_id = request.args.get('id') #Checking to see if a book ID is provided
+
+    #If a book ID is provided, that book's details are returned
+    if book_id:
+        book = Book.query.get(book_id)
+        if book:
+            return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in books])
+        return jsonify([]), 200
+    
+    #If a specific ID is not provided, all books are returned
     books = Book.query.all()
     return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in books])
 

@@ -64,7 +64,7 @@ export const getInventoryItems = async () => {
 };
 
 export const getInventoryItem = async (id) => {
-    return apiRequest(`/inventory/books/${id}`, { method: 'GET' });
+    return apiRequest(`/inventory/books/?id=${id}`, { method: 'GET' });
 };
 
 export const createInventoryItem = async (itemData) => {
