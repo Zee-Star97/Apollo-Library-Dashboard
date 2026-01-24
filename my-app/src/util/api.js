@@ -12,6 +12,7 @@ const config = {
     },
 };
 
+// Try block to catch errors and also check login status
 try {
     const response = await fetch(url, config);
     const data = await response.json();
@@ -32,3 +33,65 @@ try {
     throw error;
 }
 };
+
+// Accessing the authorisation token from local storage
+const getAuthHeader = () => {
+    const token = localStorage.getItem('access_token');
+    return token ? { 'Authorization': `Bearer ${token}` } : {};
+};
+
+// API fetch to log in a user
+export const loginRequest = async (username, password) => {
+    const response = await fetch(`${API_BASE_URL}/auth/login`, {
+    method: 'POST',
+    headers: {
+    'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ username, password }),
+    });
+
+    const data = await response.json();
+    return {
+        ok: response.ok,
+        status: response.status,
+        data,
+    };
+};
+
+// API requests for inventory CRUD functions
+export const getInventoryItems = async () => {
+    return apiRequest('/inventory/books', { method: 'GET' });
+};
+
+export const getInventoryItem = async (id) => {
+    return apiRequest(`/inventory/books/${id}`, { method: 'GET' });
+};
+
+export const createInventoryItem = async (itemData) => {
+    return apiRequest('/inventory/books', {
+    method: 'POST',
+    body: JSON.stringify(itemData),
+    });
+};
+
+export const updateInventoryItem = async (id, itemData) => {
+    return apiRequest(`/inventory/books/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(itemData),
+    });
+};
+
+export const deleteInventoryItem = async (id) => {
+    return apiRequest(`/inventory/books/${id}`, { method: 'DELETE' });
+};
+
+
+// Functions to check current user and authentication statuses 
+export const isAuthenticated = () => {
+    return !!localStorage.getItem('access_token');
+};
+
+export const getCurrentUser = async () => {
+    return apiRequest('/auth/profile', { method: 'GET' });
+};
+
