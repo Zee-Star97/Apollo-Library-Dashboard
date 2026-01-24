@@ -1,7 +1,7 @@
 #Importing necessary libraries and modules
 from flask import Flask
+from flasgger import Swagger
 from extensions import db
-from flask_sqlalchemy import SQLAlchemy
 from flask_jwt_extended import JWTManager
 from routes.auth import auth_bp
 from routes.inventory import inventory_bp
@@ -10,6 +10,7 @@ from routes.inventory import inventory_bp
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///library.db'
 app.config['JWT_SECRET_KEY'] = 'bananas'
+Swagger(app)
 
 #Initialising the database and token managers
 db.init_app(app)

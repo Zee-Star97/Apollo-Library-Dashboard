@@ -10,6 +10,23 @@ inventory_bp = Blueprint('inventory', __name__)
 @inventory_bp.route('/books', methods=['GET'])
 @jwt_required()
 def list_books():
+    """
+    List all books
+    ---
+    responses:
+        200:
+            description: A list of books
+            schema:
+                type: array
+                items:
+                    properties:
+                        id:
+                            type: integer
+                        title:
+                            type: string
+                        author:
+                            type: string
+    """
     books = Book.query.all()
     return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in books])
 
