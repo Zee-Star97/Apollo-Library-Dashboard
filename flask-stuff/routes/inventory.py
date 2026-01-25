@@ -120,3 +120,19 @@ def add_book():
     db.session.add(book)
     db.session.commit()
     return jsonify(message='Book added'), 201
+
+
+#Creating a route to delete books
+@inventory_bp.route('/inventory/books/<int:id>', methods=['DELETE'])
+def delete_book(id):
+    book = Book.query.get(id)
+    if not book:
+        return jsonify({"message": "Book not found"}), 404
+    
+    try:
+        db.session.delete(book)
+        db.session.commit()
+        return jsonify({"message": f"Book {id} deleted successfully"}), 200
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": str(e)}), 500

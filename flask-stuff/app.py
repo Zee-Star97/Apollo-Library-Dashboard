@@ -1,5 +1,6 @@
 #Importing necessary libraries and modules
 from flask import Flask
+from flask_cors import CORS
 from flasgger import Swagger
 from extensions import db
 from flask_jwt_extended import JWTManager
@@ -11,6 +12,7 @@ app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///library.db'
 app.config['JWT_SECRET_KEY'] = 'bananas'
 Swagger(app)
+CORS(app)
 
 #Initialising the database and token managers
 db.init_app(app)
