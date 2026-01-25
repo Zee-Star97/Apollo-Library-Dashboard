@@ -125,7 +125,7 @@ def login():
         user = User.query.filter_by(email=data['email'], password=hashed_pw).first()
         if user:
             token = create_access_token(identity=str(user.id), additional_claims={'role': str(user.role)})
-            return jsonify(token=token)
+            return jsonify(token=token), 200
         return jsonify(message='Invalid credentials'), 401
     return jsonify(message="Credentials Incomplete"), 400
 
@@ -135,9 +135,42 @@ def login():
 @auth_bp.route('/profile', methods=['GET'])
 @jwt_required()
 def profile():
+    """
+    Get current user profile
+    ---
+    tags:
+      - Authentication
+    parameters:
+      - name: Authorization
+        in: header
+        type: string
+        required: true
+        description: 'Authorization header token required for access. Format: "Authorization: Bearer <token>"'
+    responses:
+      200:
+        description: User profile retrieved successfully
+        schema:
+          properties:
+            username:
+              type: string
+              example: user1
+            email:
+              type: string
+              example: user1@example.com
+            role:
+              type: string
+              example: user
+      404:
+        description: User not found
+        schema:
+          type: string
+          example: User not found
+      401:
+        description: Missing or invalid token
+    """
     user_id = get_jwt_identity()
     user = User.query.get(user_id)
 
     if not user:
         return jsonify("User not found"), 404
-    return jsonify(username=user.username, email=user.email,role=user.role)
+    return jsonify(username=user.username, email=user.email,role=user.role), 200

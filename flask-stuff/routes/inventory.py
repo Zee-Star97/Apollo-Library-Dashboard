@@ -111,9 +111,7 @@ def add_book():
         description: Unauthorized - Invalid or missing JWT token
     """
     claims = get_jwt()
-    if claims.get('role') == 'None':
-        return jsonify(message='Token not found'), 401
-    elif claims.get('role') != 'librarian':
+    if claims.get('role') != 'librarian':
         return jsonify(message='Forbidden'), 403
     data = request.get_json()
     book = Book(title=data['title'], author=data['author'], category_id=data['category_id'])
