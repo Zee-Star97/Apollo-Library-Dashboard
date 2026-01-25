@@ -5,7 +5,7 @@ from models.book import Category
 #This file replenishes the Category list every time the database is set up anew
 
 def seed_categories():
-    categories = ["Science", "History", "Biography", "Comic", "Thriller", "Fantasy"]
+    categories = ["Science", "History", "Biography", "Comic", "Thriller", "Fantasy", "Mystery", "Horror", "Fiction"]
     
     with app.app_context():
         for cat_name in categories:

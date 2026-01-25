@@ -29,17 +29,17 @@ def list_books():
         description: The unique ID of the book
     responses:
         200:
-            description: A list of books
-            schema:
-                type: array
-                items:
-                    properties:
-                        id:
-                            type: integer
-                        title:
-                            type: string
-                        author:
-                            type: string
+          description: A list of books
+          schema:
+            type: array
+            items:
+              properties:
+                id:
+                  type: integer
+                title:
+                  type: string
+                author:
+                  type: string
         401:
             description: Unauthorised Access.
     """
@@ -49,12 +49,12 @@ def list_books():
     if book_id:
         book = Book.query.get(book_id)
         if book:
-            return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in books])
+            return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in [books]])
         return jsonify([]), 200
     
     #If a specific ID is not provided, all books are returned
     books = Book.query.all()
-    return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in books])
+    return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in [books]])
 
 
 #Creating another function to add books to the inventory
@@ -85,15 +85,15 @@ def add_book():
             title:
               type: string
               description: The title of the book.
-              example: "The Great Gatsby"
+              example: "An Elephant in the Garden"
             author:
               type: string
               description: The author of the book.
-              example: "F. Scott Fitzgerald"
+              example: "Michael Morpurgo"
             category_name:
               type: string
               description: The category this book belongs to.
-              example: "History"
+              example: "Fiction"
     responses:
       201:
         description: Book added successfully
@@ -124,10 +124,13 @@ def add_book():
 
 #Creating a route to delete books
 @inventory_bp.route('/inventory/books/<int:id>', methods=['DELETE'])
+@jwt_required()
 def delete_book(id):
     """
     Delete a book from the inventory
     ---
+    tags:
+      - Inventory
     parameters:
       - name: id
         in: path
@@ -141,17 +144,28 @@ def delete_book(id):
           properties:
             message:
               type: string
-              example: Book 123 deleted successfully
+              example: "Book 123 deleted successfully"
+      403:
+        description: Forbidden - User does not have librarian role
+        schema:
+          properties:
+            message:
+              type: string
+              example: "User does not have the correct role"
       404:
         description: Book not found
         schema:
           properties:
             message:
               type: string
-              example: Book not found
+              example: "Book not found"
       500:
         description: Internal server error
     """
+    claims = get_jwt()
+    if claims.get('role') != 'librarian':
+        return jsonify(message='Forbidden'), 403
+    
     book = Book.query.get(id)
     if not book:
         return jsonify({"message": "Book not found"}), 404
@@ -160,6 +174,86 @@ def delete_book(id):
         db.session.delete(book)
         db.session.commit()
         return jsonify({"message": f"Book {id} deleted successfully"}), 200
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": str(e)}), 500
+
+
+#Creating a route to update an existing book
+@inventory_bp.route('/books/<int:id>', methods=['PUT'])
+@jwt_required()
+def update_book(id):
+    """
+    Update an existing book in the inventory.
+    ---
+    tags:
+      - Inventory
+    parameters:
+      - name: Authorization
+        in: header
+        type: string
+        required: true
+        description: 'Header token required for access. Format: Bearer (token)'
+      - name: id
+        in: path
+        type: integer
+        required: true
+        description: The ID of the book to update
+      - name: body
+        in: body
+        required: true
+        schema:
+          id: UpdateBookData
+          properties:
+            title:
+              type: string
+              example: "An Elephant in the Garden"
+            author:
+              type: string
+              example: "Michael Morpurgo"
+            category_name:
+              type: string
+              example: "Fiction"
+    responses:
+      200:
+        description: Book updated successfully
+        schema:
+          properties:
+            message:
+              type: string
+              example: "Book 123 updated successfully"
+      403:
+        description: Forbidden - user does not have librarian role
+        schema:
+          properties:
+            message:
+              type: string
+              example: "User does not have the correct role"
+      404:
+        description: Book was not found
+        schema:
+          properties:
+            message:
+              type: string
+              example: "Book not be found"
+    """
+    
+    claims = get_jwt()
+    if claims.get('role') != 'librarian':
+        return jsonify(message='Forbidden'), 403
+    
+    book = Book.query.get(id)
+    if not book:
+        return jsonify(message='Book not found'), 404
+    data = request.get_json()
+
+    book.title = data.get('title', book.title)
+    book.author = data.get('author', book.author)
+    book.category_name = data.get('category_name', book.category_name)
+
+    try:
+        db.session.commit()
+        return jsonify(message=f'Book {id} updated successfully'), 200
     except Exception as e:
         db.session.rollback()
         return jsonify({"error": str(e)}), 500

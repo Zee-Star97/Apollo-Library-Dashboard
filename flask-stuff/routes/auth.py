@@ -70,7 +70,7 @@ def register():
         return jsonify(message="Error: Username or email already in use"), 409
 
 
-
+#Creating a login route that takes users' email and password to verify
 @auth_bp.route('/login', methods=['POST'])
 def login():
     """
@@ -131,7 +131,7 @@ def login():
 
 
 
-
+#Creating a route that allows users to retrieve their own profile data
 @auth_bp.route('/profile', methods=['GET'])
 @jwt_required()
 def profile():
