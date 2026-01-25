@@ -14,12 +14,14 @@ def list_books():
     """
     List all books
     ---
+    tags:
+      - Inventory
     parameters:
       - name: Authorization
         in: header
         type: string
         required: true
-        description: 'Authorization header token required for access. Format: "Authorization: Bearer <token>"'
+        description: 'Header token required for access. Format: Bearer (token)'
       - name: id
         in: query
         type: integer
@@ -69,7 +71,7 @@ def add_book():
         in: header
         type: string
         required: true
-        description: 'Authorization header token required for access. Format: "Authorization: Bearer <token>"'
+        description: 'Header token required for access. Format: Bearer (token)'
       - name: body
         in: body
         required: true

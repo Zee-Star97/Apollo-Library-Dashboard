@@ -145,7 +145,7 @@ def profile():
         in: header
         type: string
         required: true
-        description: 'Authorization header token required for access. Format: "Authorization: Bearer <token>"'
+        description: 'Header token required for access. Format: Bearer (token)'
     responses:
       200:
         description: User profile retrieved successfully
