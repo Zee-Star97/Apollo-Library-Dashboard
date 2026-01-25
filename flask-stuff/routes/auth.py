@@ -42,6 +42,10 @@ def register():
                     format: password
                     description: The user's password 
                     example: "securepass1"
+                role:
+                    type: string
+                    description: The user's role (Default is user)
+                    example: "user"
     responses:
       201:
         description: User successfully registered.
@@ -58,9 +62,17 @@ def register():
               type: string
               example: "Error: Username or email already in use"
     """
+    #Passing the entered data
     data = request.get_json()
+
+    #Passing the role parameter if given, else going back to default
+    role = data.get('role', 'user')
+
+    #Hashing the user's password before it gets stored on the server
     hashed_pw = hashlib.sha256(data['password'].encode()).hexdigest()
-    user = User(username=data['username'], email=data['email'], password=hashed_pw)
+
+    #Creating the user's model entry and entering it into the database
+    user = User(username=data['username'], email=data['email'], password=hashed_pw, role=role)
     try:
         db.session.add(user)
         db.session.commit()
