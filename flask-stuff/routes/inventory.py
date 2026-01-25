@@ -59,8 +59,61 @@ def list_books():
 @inventory_bp.route('/books', methods=['POST'])
 @jwt_required()
 def add_book():
+    """
+    Create a new book in the inventory.
+    ---
+    tags:
+      - Inventory
+    parameters:
+      - name: Authorization
+        in: header
+        type: string
+        required: true
+        description: 'Authorization header token required for access. Format: "Authorization: Bearer <token>"'
+      - name: body
+        in: body
+        required: true
+        schema:
+          id: BookData
+          required:
+            - title
+            - author
+            - category_id
+          properties:
+            title:
+              type: string
+              description: The title of the book.
+              example: "The Great Gatsby"
+            author:
+              type: string
+              description: The author of the book.
+              example: "F. Scott Fitzgerald"
+            category_id:
+              type: integer
+              description: The ID of the category this book belongs to.
+              example: 1
+    responses:
+      201:
+        description: Book added successfully
+        schema:
+          properties:
+            message:
+              type: string
+              example: "Book added"
+      403:
+        description: Forbidden - User does not have librarian role
+        schema:
+          properties:
+            message:
+              type: string
+              example: "Forbidden"
+      401:
+        description: Unauthorized - Invalid or missing JWT token
+    """
     claims = get_jwt()
-    if claims.get('role') != 'librarian':
+    if claims.get('role') == 'None':
+        return jsonify(message='Token not found'), 401
+    elif claims.get('role') != 'librarian':
         return jsonify(message='Forbidden'), 403
     data = request.get_json()
     book = Book(title=data['title'], author=data['author'], category_id=data['category_id'])

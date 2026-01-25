@@ -9,8 +9,55 @@ import hashlib
 #Creating an authentication blueprint for reusability
 auth_bp = Blueprint('auth', __name__)
 
+#Creating the route to register users, requiring their username, email, and password
 @auth_bp.route('/register', methods=['POST'])
 def register():
+    #YAML for flasgger
+    """
+    Register a new user.
+    ---
+    tags:
+      - Authentication
+    parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          required:
+            - username
+            - email
+            - password
+          properties:
+            username:
+              type: string
+              description: Unique username for the account
+              example: "user1"
+            email:
+              type: string
+              format: email
+              description: Unique email address
+              example: "user1@example.com"
+            password:
+              type: string
+              format: password
+              description: The user's password 
+              example: "securepass1"
+    responses:
+      201:
+        description: User successfully registered.
+        schema:
+          properties:
+            message:
+              type: string
+              example: "User registered"
+      409:
+        description: Integrity Error - Username or email already in use.
+        schema:
+          properties:
+            message:
+              type: string
+              example: "Error: Username or email already in use"
+    """
     data = request.get_json()
     hashed_pw = hashlib.sha256(data['password'].encode()).hexdigest()
     user = User(username=data['username'], email=data['email'], password=hashed_pw)
@@ -20,7 +67,7 @@ def register():
         return jsonify(message='User registered'), 201
     except IntegrityError:
         db.session.rollback()
-        return jsonify(message="Error: Username or email already in use")
+        return jsonify(message="Error: Username or email already in use"), 409
 
 
 @auth_bp.route('/login', methods=['POST'])
