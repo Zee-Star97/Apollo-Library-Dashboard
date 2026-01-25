@@ -49,12 +49,12 @@ def list_books():
     if book_id:
         book = Book.query.get(book_id)
         if book:
-            return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in [books]])
+            return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in books])
         return jsonify([]), 200
     
     #If a specific ID is not provided, all books are returned
     books = Book.query.all()
-    return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in [books]])
+    return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in books])
 
 
 #Creating another function to add books to the inventory
@@ -104,13 +104,8 @@ def add_book():
               example: "Book added"
       403:
         description: Forbidden - User does not have librarian role
-        schema:
-          properties:
-            message:
-              type: string
-              example: "Forbidden"
       401:
-        description: Unauthorized - Invalid or missing JWT token
+        description: Unauthorised Access - Invalid or missing JWT token
     """
     claims = get_jwt()
     if claims.get('role') != 'librarian':
@@ -147,11 +142,6 @@ def delete_book(id):
               example: "Book 123 deleted successfully"
       403:
         description: Forbidden - User does not have librarian role
-        schema:
-          properties:
-            message:
-              type: string
-              example: "User does not have the correct role"
       404:
         description: Book not found
         schema:
@@ -161,6 +151,8 @@ def delete_book(id):
               example: "Book not found"
       500:
         description: Internal server error
+      401:
+        description: Unauthorised Access - Invalid or missing JWT token
     """
     claims = get_jwt()
     if claims.get('role') != 'librarian':
@@ -224,18 +216,17 @@ def update_book(id):
               example: "Book 123 updated successfully"
       403:
         description: Forbidden - user does not have librarian role
-        schema:
-          properties:
-            message:
-              type: string
-              example: "User does not have the correct role"
       404:
         description: Book was not found
         schema:
           properties:
             message:
               type: string
-              example: "Book not be found"
+              example: "Book not found"
+      401:
+        description: Invalid or missing JWT token
+      500:
+        description: Internal server error
     """
     
     claims = get_jwt()
