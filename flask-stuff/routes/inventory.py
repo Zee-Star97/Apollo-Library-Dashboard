@@ -90,10 +90,10 @@ def add_book():
               type: string
               description: The author of the book.
               example: "F. Scott Fitzgerald"
-            category_id:
-              type: integer
-              description: The ID of the category this book belongs to.
-              example: 1
+            category_name:
+              type: string
+              description: The category this book belongs to.
+              example: "History"
     responses:
       201:
         description: Book added successfully
@@ -116,7 +116,7 @@ def add_book():
     if claims.get('role') != 'librarian':
         return jsonify(message='Forbidden'), 403
     data = request.get_json()
-    book = Book(title=data['title'], author=data['author'], category_id=data['category_id'])
+    book = Book(title=data['title'], author=data['author'], category_name=data['category_name'])
     db.session.add(book)
     db.session.commit()
     return jsonify(message='Book added'), 201
