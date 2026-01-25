@@ -23,25 +23,25 @@ def register():
         in: body
         required: true
         schema:
-          required:
-            - username
-            - email
-            - password
-          properties:
-            username:
-              type: string
-              description: Unique username for the account
-              example: "user1"
-            email:
-              type: string
-              format: email
-              description: Unique email address
-              example: "user1@example.com"
-            password:
-              type: string
-              format: password
-              description: The user's password 
-              example: "securepass1"
+            required:
+                - username
+                - email
+                - password
+            properties:
+                username:
+                    type: string
+                    description: Unique username for the account
+                    example: "user1"
+                email:
+                    type: string
+                    format: email
+                    description: Unique email address
+                    example: "user1@example.com"
+                password:
+                    type: string
+                    format: password
+                    description: The user's password 
+                    example: "securepass1"
     responses:
       201:
         description: User successfully registered.
@@ -70,8 +70,55 @@ def register():
         return jsonify(message="Error: Username or email already in use"), 409
 
 
+
 @auth_bp.route('/login', methods=['POST'])
 def login():
+    """
+    Login an existing user.
+    ---
+    tags:
+      - Authentication
+    parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+            required:
+                - username
+                - password
+            properties:
+                email:
+                    type: string
+                    description: The email address for the account
+                    example: "user1@example.com"
+                password:
+                    type: string
+                    format: password
+                    description: The password for the user's account
+                    example: "securepass1"
+    responses:
+        200:
+            description: Login successful
+            schema:
+                properties:
+                    token:
+                        type: string
+                        example: "token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        401:
+            description: Invalid Credentials.
+            schema:
+                properties:
+                    message:
+                        type: string
+                        example: "Email or password is incorrect"
+        400:
+            description: Credentials Incomplete.
+            schema:
+                properties:
+                    message:
+                        type: string
+                        example: "Email or password was not provided"
+    """
     data = request.get_json()
     if data.get('email') and data.get('password'):
         hashed_pw = hashlib.sha256(data['password'].encode()).hexdigest()
@@ -81,6 +128,9 @@ def login():
             return jsonify(token=token)
         return jsonify(message='Invalid credentials'), 401
     return jsonify(message="Credentials Incomplete"), 400
+
+
+
 
 @auth_bp.route('/profile', methods=['GET'])
 @jwt_required()
