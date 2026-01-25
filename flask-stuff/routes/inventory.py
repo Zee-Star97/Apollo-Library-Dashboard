@@ -125,6 +125,33 @@ def add_book():
 #Creating a route to delete books
 @inventory_bp.route('/inventory/books/<int:id>', methods=['DELETE'])
 def delete_book(id):
+    """
+    Delete a book from the inventory
+    ---
+    parameters:
+      - name: id
+        in: path
+        type: integer
+        required: true
+        description: The ID of the book to delete
+    responses:
+      200:
+        description: Book deleted successfully
+        schema:
+          properties:
+            message:
+              type: string
+              example: Book 123 deleted successfully
+      404:
+        description: Book not found
+        schema:
+          properties:
+            message:
+              type: string
+              example: Book not found
+      500:
+        description: Internal server error
+    """
     book = Book.query.get(id)
     if not book:
         return jsonify({"message": "Book not found"}), 404
