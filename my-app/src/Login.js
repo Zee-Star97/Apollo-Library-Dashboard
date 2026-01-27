@@ -21,7 +21,7 @@ const Login = () => {
       if (response.ok) {
         localStorage.setItem('access_token', response.data.token);
         
-        navigate('/dashboard');
+        navigate('/dashboard1');
       } else {
         setError(response.data.message || 'Login failed');
       }
