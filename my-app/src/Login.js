@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom'; // For redirection
-import { loginRequest } from './api'; // Import your API helper
+import { loginRequest } from './util/api'; // Import your API helper
 import './Login.css'; // Importing the styling for the page
 
 const Login = () => {
@@ -15,7 +15,7 @@ const Login = () => {
 
     try {
       // Calling the backend API request
-      const response = await loginRequest(username, password);
+      const response = await loginRequest(email, password);
 
       // If successful, stores the token before redirecting
       if (response.ok) {
