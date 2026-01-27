@@ -3,7 +3,7 @@ import './Login.css'; // Importing the styling from the CSS file
 
 // Using states and function handler to prevent constant page reloading
 const Login = () => {
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const handleSubmit = (e) => {
