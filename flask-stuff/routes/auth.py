@@ -96,7 +96,7 @@ def login():
         required: true
         schema:
             required:
-                - username
+                - email
                 - password
             properties:
                 email:
