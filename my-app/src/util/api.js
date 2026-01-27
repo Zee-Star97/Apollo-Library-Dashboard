@@ -41,13 +41,13 @@ const getAuthHeader = () => {
 };
 
 // API fetch to log in a user
-export const loginRequest = async (username, password) => {
+export const loginRequest = async (email, password) => {
     const response = await fetch(`${API_BASE_URL}/auth/login`, {
     method: 'POST',
     headers: {
     'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ username, password }),
+    body: JSON.stringify({ email, password }),
     });
 
     const data = await response.json();

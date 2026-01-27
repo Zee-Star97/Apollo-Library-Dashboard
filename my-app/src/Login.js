@@ -1,36 +1,54 @@
 import React, { useState } from 'react';
-import './Login.css'; // Importing the styling from the CSS file
+import { useNavigate } from 'react-router-dom'; // For redirection
+import { loginRequest } from './api'; // Import your API helper
+import './Login.css'; // Importing the styling for the page
 
-// Using states and function handler to prevent constant page reloading
 const Login = () => {
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(''); 
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
-    e.preventDefault(); 
-    console.log('Login Submitted:', { username, password });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+
+    try {
+      // Calling the backend API request
+      const response = await loginRequest(username, password);
+
+      // If successful, stores the token before redirecting
+      if (response.ok) {
+        localStorage.setItem('access_token', response.data.token);
+        
+        navigate('/dashboard');
+      } else {
+        setError(response.data.message || 'Login failed');
+      }
+    } 
     
-    // Future logic: Send this data to your backend API here
+    // Handling unexpected failure
+    catch (err) {
+      console.error('Login error:', err);
+      setError('An unexpected error occurred. Please try again.');
+    }
   };
 
   return (
     <div className="login-container">
       <h2>Login</h2>
+      {error && <p className="error-message" style={{color: 'red'}}>{error}</p>}
       <form onSubmit={handleSubmit}>
-        
-        {/* Handling email */}
         <div className="form-group">
           <label htmlFor="email">Email:</label>
           <input
-            type="text"
+            type="email"
             id="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
         </div>
-
-        {/* Handling password */}
         <div className="form-group">
           <label htmlFor="password">Password:</label>
           <input
@@ -41,7 +59,6 @@ const Login = () => {
             required
           />
         </div>
-
         <button type="submit">Log In</button>
       </form>
     </div>
