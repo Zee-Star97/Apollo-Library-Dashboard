@@ -18,14 +18,14 @@ const Login = () => {
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
         
-        {/* Handling username */}
+        {/* Handling email */}
         <div className="form-group">
-          <label htmlFor="username">Username:</label>
+          <label htmlFor="email">Email:</label>
           <input
             type="text"
-            id="username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            id="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             required
           />
         </div>
