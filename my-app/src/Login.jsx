@@ -42,7 +42,7 @@ const Login = () => {
       <div className="login-right">
         <div className="login-container">
           <h2>Login</h2>
-          {error && <p className="error-message">{error}</p>}
+          {error && <p className="error-message" style={{ color: 'red' }}>{error}</p>}
           <form onSubmit={handleSubmit}>
             <div className="form-group">
               <label>Email:</label>
