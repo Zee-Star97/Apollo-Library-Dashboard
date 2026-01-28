@@ -90,7 +90,7 @@ export const isAuthenticated = () => {
     return !!localStorage.getItem('access_token');
 };
 
-export const getCurrentUser = async () => {
+export const getProfile = async () => {
     return apiRequest('/auth/profile', { method: 'GET' });
 };
 

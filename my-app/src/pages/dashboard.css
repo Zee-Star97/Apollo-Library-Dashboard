@@ -24,7 +24,7 @@ body {
   padding: 14px 10px;
   height: 41px;       
   box-sizing: border-box;
-  background-color: rgb(130, 148, 200); 
+  background-color: rgb(119, 135, 184); 
 }
 
 .profile-button {
@@ -33,7 +33,7 @@ body {
   padding: 14px 10px;
   height: 41px;         
   box-sizing: border-box; 
-  background-color: rgb(130, 148, 200); 
+  background-color: rgb(119, 135, 184); 
 }
 
 .header-text {
@@ -60,7 +60,7 @@ body {
 .books-button {
   align-self: flex-start; 
   margin-top: 1rem;
-  background-color: rgb(130, 148, 200); 
+  background-color: rgb(119, 135, 184); 
 }
 
 .dashboard-title {
