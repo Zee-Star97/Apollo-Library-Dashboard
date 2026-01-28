@@ -18,6 +18,7 @@ const Dashboard = () => {
     <div>
       {/* Top navigation header with Profile left, Logout right */}
       <header className="header-nav">
+        <h1 className='header-text'>Streeling University Library</h1>
         <button onClick={handleProfile} className="profile-button">Profile</button>
         <button onClick={logoutUser} className="logout-button">Logout</button>
       </header>
@@ -27,7 +28,7 @@ const Dashboard = () => {
         <div className="dashboard-content">
           <h1 className="dashboard-title">User Dashboard</h1>
           <p className="welcome-text">Welcome to your dashboard!</p>
-          <button onClick={handleListBooks} className="books-button">List books</button>
+          <button onClick={handleListBooks} className="books-button">Browse Books</button>
         </div>
       </main>
     </div>

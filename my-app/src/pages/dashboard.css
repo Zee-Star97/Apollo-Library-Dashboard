@@ -1,11 +1,19 @@
+/* Styling the user dashboard */
+
+body {
+  background-color:bisque;
+  min-height: 100vh; /* Ensures full viewport coverage */
+}
+
 .header-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background-color: #366696; 
+  background: linear-gradient(to right, #2d4771 30%, #20235b 70%);
   border-bottom: 1px solid #dee2e6;
   position: sticky;
+  height: 4rem;
   top: 0;
   z-index: 100;
 }
@@ -14,16 +22,28 @@
   margin-left: auto;
   width: 10%;
   padding: 14px 10px;
-  height: 41px;         
+  height: 41px;       
   box-sizing: border-box; 
 }
 
 .profile-button {
-  margin-left: 79%;
+  margin-left: 44rem;
   width: 10%;
   padding: 14px 10px;
   height: 41px;         
   box-sizing: border-box; 
+}
+
+.header-text {
+  margin-right: auto;
+  width: auto;
+  padding: 14px 10px;
+  height: auto;  
+  white-space: nowrap;  
+  overflow: hidden;  
+  text-overflow: ellipsis;
+  font-weight: 900;
+  color: rgb(130, 148, 200);
 }
 
 .dashboard-content {
