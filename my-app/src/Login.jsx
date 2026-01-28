@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom'; // For redirection
 import { loginRequest } from './util/api'; // Import your API helper
 import './Login.css'; // Importing the styling for the page
+import bg from './assets/images/librarybg.jpg';
 
 const Login = () => {
   const [email, setEmail] = useState(''); 
