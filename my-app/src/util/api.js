@@ -18,8 +18,7 @@ try {
     const data = await response.json();
 
     if (response.status === 401) {
-        localStorage.removeItem('access_token');
-        window.location.href = '/login';
+        logout();
         throw new Error('Session expired. Please login again.');
     }
 
@@ -34,7 +33,7 @@ try {
 }
 };
 
-// Accessing the authorisation token from local storage
+// Retrieving the access token for subsequent requests
 const getAuthHeader = () => {
     const token = localStorage.getItem('access_token');
     return token ? { 'Authorization': `Bearer ${token}` } : {};
@@ -93,5 +92,11 @@ export const isAuthenticated = () => {
 
 export const getCurrentUser = async () => {
     return apiRequest('/auth/profile', { method: 'GET' });
+};
+
+// Function to logout a user
+export const logout = () => {
+  localStorage.removeItem('access_token');
+  window.location.href = '/login';
 };
 

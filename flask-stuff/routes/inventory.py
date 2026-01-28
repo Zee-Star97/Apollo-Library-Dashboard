@@ -127,6 +127,11 @@ def delete_book(id):
     tags:
       - Inventory
     parameters:
+      - name: Authorization
+        in: header
+        type: string
+        required: true
+        description: 'Header token required for access. Format: Bearer (token)'
       - name: id
         in: path
         type: integer
