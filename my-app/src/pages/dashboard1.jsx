@@ -26,8 +26,7 @@ const Dashboard = () => {
       {/* Main dashboard content */}
       <main>
         <div className="dashboard-content">
-          <h1 className="dashboard-title">User Dashboard</h1>
-          <p className="welcome-text">Welcome to your dashboard!</p>
+          <h1 className="dashboard-title">Welcome to your dashboard!</h1>
           <button onClick={handleListBooks} className="books-button">Browse Books</button>
         </div>
       </main>
