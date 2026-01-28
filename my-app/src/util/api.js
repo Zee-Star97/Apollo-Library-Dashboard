@@ -34,7 +34,7 @@ try {
 }
 };
 
-// Accessing the authorisation token from local storage
+// Retrieving the access token for subsequent requests
 const getAuthHeader = () => {
     const token = localStorage.getItem('access_token');
     return token ? { 'Authorization': `Bearer ${token}` } : {};
