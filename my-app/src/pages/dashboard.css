@@ -1,7 +1,7 @@
 /* Styling the user dashboard */
 
 body {
-  background-color:bisque;
+  background: linear-gradient(218deg,rgba(222, 203, 155, 1) 25%, rgba(199, 193, 171, 1) 84%);
   min-height: 100vh; /* Ensures full viewport coverage */
 }
 
@@ -10,8 +10,8 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background: linear-gradient(to right, #2d4771 30%, #20235b 70%);
-  border-bottom: 1px solid #dee2e6;
+  background: linear-gradient(306deg,rgba(128, 91, 6, 1) 25%, rgba(94, 71, 18, 1) 81%);
+  border-bottom: 1px solid #dea13d;
   position: sticky;
   height: 4rem;
   top: 0;
@@ -23,7 +23,8 @@ body {
   width: 10%;
   padding: 14px 10px;
   height: 41px;       
-  box-sizing: border-box; 
+  box-sizing: border-box;
+  background-color: rgb(130, 148, 200); 
 }
 
 .profile-button {
@@ -32,6 +33,7 @@ body {
   padding: 14px 10px;
   height: 41px;         
   box-sizing: border-box; 
+  background-color: rgb(130, 148, 200); 
 }
 
 .header-text {
@@ -55,15 +57,24 @@ body {
   margin: 0 auto;
 }
 
-.list-books-button {
+.books-button {
   align-self: flex-start; 
   margin-top: 1rem;
+  background-color: rgb(130, 148, 200); 
 }
 
 .dashboard-title {
   align-self: center;
+  font-size: 5cqb;
+  color:rgb(51, 64, 67)
 }
 
 .welcome-text {
   align-self: center;
+  font-size: large;
+  color:rgb(88, 109, 115)
+}
+
+button:hover {
+  background-color: rgb(148, 161, 200);
 }

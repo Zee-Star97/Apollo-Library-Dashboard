@@ -41,7 +41,7 @@ const Login = () => {
       <div className="login-left" style={{ backgroundImage: `url(${bg})` }} />
       <div className="login-right">
         <div className="login-container">
-          <h2>Login</h2>
+          <h2 className='login-heading'>Login</h2>
           {error && <p className="error-message" style={{color: 'red'}}>{error}</p>}
           <form onSubmit={handleSubmit}>
             <div className="form-group">
