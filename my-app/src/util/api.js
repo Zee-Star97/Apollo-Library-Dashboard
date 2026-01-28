@@ -95,8 +95,8 @@ export const getCurrentUser = async () => {
 };
 
 // Function to logout a user
-export const logout = () => {
+export const logoutUser = () => {
   localStorage.removeItem('access_token');
-  window.location.href = '/login';
+  window.location.href = '/';
 };
 

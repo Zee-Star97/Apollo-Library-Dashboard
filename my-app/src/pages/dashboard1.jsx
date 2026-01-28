@@ -1,5 +1,6 @@
 import React from 'react';
 import './dashboard.css';
+import { logoutUser } from '../util/api';
 
 const Dashboard = () => {
   // Handlers for button actions
@@ -15,25 +16,19 @@ const Dashboard = () => {
 
   return (
     <div>
-      <header className="h2">
-        <h1 className="h2">User Dashboard</h1>
-        <p className="h2">Welcome to your dashboard!</p>
+      {/* Top navigation header with Profile left, Logout right */}
+      <header className="header-nav">
+        <button onClick={handleProfile} className="profile-button">Profile</button>
+        <button onClick={logoutUser} className="logout-button">Logout</button>
       </header>
 
-      <main className="h2">
-        <button
-          onClick={handleListBooks}
-          className="button"
-        >
-          List Books
-        </button>
-
-        <button
-          onClick={handleProfile}
-          className="button"
-        >
-          Profile
-        </button>
+      {/* Main dashboard content */}
+      <main>
+        <div className="dashboard-content">
+          <h1 className="dashboard-title">User Dashboard</h1>
+          <p className="welcome-text">Welcome to your dashboard!</p>
+          <button onClick={handleListBooks} className="books-button">List books</button>
+        </div>
       </main>
     </div>
   );

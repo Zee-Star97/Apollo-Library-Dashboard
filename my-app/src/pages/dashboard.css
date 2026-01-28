@@ -1,18 +1,49 @@
-.h2 {
-  text-align: center;
-  margin-bottom: 20px;
+.header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #366696; 
+  border-bottom: 1px solid #dee2e6;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-button {
-  width: 100%;
-  padding: 10px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
+.logout-button {
+  margin-left: auto;
+  width: 10%;
+  padding: 14px 10px;
+  height: 41px;         
+  box-sizing: border-box; 
 }
 
-button:hover {
-  background-color: #0056b3;
+.profile-button {
+  margin-left: 79%;
+  width: 10%;
+  padding: 14px 10px;
+  height: 41px;         
+  box-sizing: border-box; 
+}
+
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.list-books-button {
+  align-self: flex-start; 
+  margin-top: 1rem;
+}
+
+.dashboard-title {
+  align-self: center;
+}
+
+.welcome-text {
+  align-self: center;
 }
