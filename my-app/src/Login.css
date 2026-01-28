@@ -46,8 +46,9 @@ body {
 
 .form-group input {
   width: 100%;
-  padding: 8px;
-  font-size: 1.55rem;
+  padding: 14px 10px;
+  height: 44px;         
+  font-size: 1.45rem;
   box-sizing: border-box;
 }
 
