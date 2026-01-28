@@ -6,12 +6,29 @@ body {
   background-blend-mode: color;
 }
 
+/* This defines the parent page which will be split */
 .login-page {
   min-height: 100vh;
   display: flex;
-  justify-content: right; /* push content to the right */
-  align-items: center;       /* vertically center */
-  padding-right: 10%;        /* adjust how far from the right edge */
+}
+
+/* The left side is where the background image is */
+.login-left {
+  flex: 1;                
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* The right side contains the login form */
+.login-right {
+  width: 40%;           
+  min-width: 400px;       
+  display: flex;
+  align-items: center;    
+  justify-content: center;
+  padding: 0 40px;
+  background-color: bisque; 
 }
 
 .login-container {
