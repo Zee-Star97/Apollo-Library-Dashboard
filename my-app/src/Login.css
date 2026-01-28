@@ -1,12 +1,24 @@
 
 /* Specifying the design of UI elements with CSS */
 
+body {
+  margin: 0;
+  background-color: bisque;
+  background-blend-mode: color;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: right; /* push content to the right */
+  align-items: center;       /* vertically center */
+  padding-right: 10%;        /* adjust how far from the right edge */
+}
 
 .login-container {
-  max-width: 300px;
-  margin: 50px auto;
-  padding: 20px;
-  border: 1px solid #ccc;
+  max-width: 500px;
+  padding: 30px;
+  border: 1px bisque #ccc;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   font-family: Arial, sans-serif;
@@ -15,7 +27,9 @@
 
 .login-container h2 {
   text-align: center;
+  font-size: 2rem;
   margin-bottom: 20px;
+  font-family: 'Cambria', 'Cochin', Georgia, Times, 'Times New Roman', serif
 }
 
 
@@ -33,6 +47,7 @@
 .form-group input {
   width: 100%;
   padding: 8px;
+  font-size: 1.55rem;
   box-sizing: border-box;
 }
 
@@ -45,6 +60,7 @@ button {
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  font-size: large;
 }
 
 
