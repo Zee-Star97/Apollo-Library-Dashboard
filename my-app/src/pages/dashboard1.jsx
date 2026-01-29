@@ -26,11 +26,14 @@ const ProfilePopup = ({ userData, onClose }) => {
 };
 
 const Dashboard = () => {
+  
   // Handlers for button actions
-  const [showProfilePopup, setShowProfilePopup] = useState(false);
   const [showBooks, setShowBooks] = useState(false);
   const [books, setBooks] = useState([]);
   const [filter, setFilter] = useState('');
+
+  const [userData, setUserData] = useState(null);
+  const [showProfilePopup, setShowProfilePopup] = useState(false);
 
   const handleListBooks = async () => {
     // Checks if the table is already active
