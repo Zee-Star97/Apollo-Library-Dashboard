@@ -9,6 +9,12 @@ const Dashboard = () => {
   const [filter, setFilter] = useState('');
 
   const handleListBooks = async () => {
+    // Checks if the table is already active
+    if (showBooks) {
+      setShowBooks(false);
+    return;
+    }
+
     try {
       console.log("Retrieving book list");
       const response = await getInventoryItems();
