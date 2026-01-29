@@ -11,11 +11,17 @@ const Dashboard = () => {
   const handleListBooks = async () => {
     try {
       console.log("Retrieving book list");
-      const data = await getInventoryItems();
-      setBooks(data);
-      setShowBooks(true);
+      const response = await getInventoryItems();
+    
+      // Only continuing if response received
+      if (response.ok) {
+        setBooks(response.data);
+        setShowBooks(true);
+      } else {
+        console.error("Failed to retrieve books");
+      }
     } catch (err) {
-      console.error('Error fetching books', err);
+    console.error('Error fetching books', err);
     }
   };
 
@@ -52,17 +58,19 @@ const Dashboard = () => {
                 <table className="books-table">
                   <thead>
                     <tr>
+                      <th>Book ID</th>
                       <th>Title</th>
                       <th>Author</th>
                       <th>Category</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {books.map((Book) => (
-                      <tr key={Book.id}>
-                        <td>{Book.title}</td>
-                        <td>{Book.author}</td>
-                        <td>{Book.category}</td>
+                    {books.map((book) => (
+                      <tr key={book.id}>
+                        <td>{book.id}</td>
+                        <td>{book.title}</td>
+                        <td>{book.author}</td>
+                        <td>{book.category}</td>
                       </tr>
                     ))}
                   </tbody>

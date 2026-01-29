@@ -51,7 +51,7 @@ def list_books():
     if book_id:
         book = Book.query.get(book_id)
         if book:
-            return jsonify([{'id': b.id, 'title': b.title, 'author': b.author, 'category': b.category_name} for b in books])
+            return jsonify([{'id': book.id, 'title': book.title, 'author': book.author, 'category': book.category_name}])
         return jsonify([]), 200
     
     #If a specific ID is not provided, all books are returned
