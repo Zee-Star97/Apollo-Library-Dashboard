@@ -8,8 +8,8 @@ const RequireAuth = ({ children }) => {
   const token = localStorage.getItem('access_token');
   if (!token) {
     window.location.href = '/';
+    console.log("Authentication failed, returning to login..")
   }
-  console.log("Authentication failed, returning to login..")
   return children;
 };
 

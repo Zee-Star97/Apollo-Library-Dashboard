@@ -1,9 +1,33 @@
 import React, { useState } from 'react';
 import './dashboard.css';
-import { logoutUser, getInventoryItems } from '../util/api';
+import { logoutUser, getInventoryItems, getProfile } from '../util/api';
+
+
+// This block of code is to create a popup window for the profile button
+const ProfilePopup = ({ userData, onClose }) => {
+  if (!userData) return null;
+    return (
+    <div className="popup-overlay">
+      <div className="popup-content">
+        <div className="popup-header">
+          <h2>Profile</h2>
+        </div>
+        <div className="popup-details">
+          <p><span className="label">Username:</span> {userData.username}</p>
+          <p><span className="label">Email:</span> {userData.email}</p>
+          <p><span className="label">Role:</span> {userData.role}</p>
+        </div>
+        <button className="popup-done-button" onClick={onClose}>
+          Done
+        </button>
+      </div>
+    </div>
+  );
+};
 
 const Dashboard = () => {
   // Handlers for button actions
+  const [showProfilePopup, setShowProfilePopup] = useState(false);
   const [showBooks, setShowBooks] = useState(false);
   const [books, setBooks] = useState([]);
   const [filter, setFilter] = useState('');
@@ -32,9 +56,28 @@ const Dashboard = () => {
     }
   };
 
-  const handleProfile = () => {
+  // Function for the profile button
+  const handleProfile = async () => {
     console.log("Retrieving profile");
-    // NEEDS API LOGIC
+    try {
+      const response = await getProfile();
+
+      if (response.ok) {
+        setUserData(response.data);
+        setShowProfilePopup(true);
+      } 
+      else {
+        console.error("Failed to retrieve profile.");
+      }
+    } catch (err) {
+      console.error('Error fetching profile', err);
+    }
+  };
+
+  // Function to close the popup
+  const closePopup = () => {
+    setShowProfilePopup(false);
+    setUserData(null);
   };
 
   // Logic to filter books based on user search input
@@ -106,6 +149,9 @@ const Dashboard = () => {
           )}
         </div>
       </main>
+      {showProfilePopup && (
+        <ProfilePopup userData={userData} onClose={closePopup} />
+      )}
     </div>
   );
 };
