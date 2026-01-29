@@ -7,7 +7,7 @@ import Dashboard1 from './pages/dashboard1'; //Import the user dashboard page
 const RequireAuth = ({ children }) => {
   const token = localStorage.getItem('access_token');
   if (!token) {
-    return <Navigate to="/login" replace />;
+    window.location.href = '/';
   }
   console.log("Authentication failed, returning to login..")
   return children;

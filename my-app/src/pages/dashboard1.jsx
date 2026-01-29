@@ -15,6 +15,7 @@ const Dashboard = () => {
     return;
     }
 
+    // Try block to catch errors
     try {
       console.log("Retrieving book list");
       const response = await getInventoryItems();
@@ -35,6 +36,17 @@ const Dashboard = () => {
     console.log("Retrieving profile");
     // NEEDS API LOGIC
   };
+
+  // Logic to filter books based on user search input
+  const searchFilter = filter.toLowerCase();
+  const filteredBooks = books.filter((book) => {
+
+    const matchTitle = book.title?.toLowerCase().includes(searchFilter);
+    const matchAuthor = book.author?.toLowerCase().includes(searchFilter);
+    const matchCategory = book.category?.toLowerCase().includes(searchFilter);
+
+    return matchTitle || matchAuthor || matchCategory;
+  });
 
   return (
     <div>
@@ -71,7 +83,7 @@ const Dashboard = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {books.map((book) => (
+                    {filteredBooks.map((book) => (
                       <tr key={book.id}>
                         <td>{book.id}</td>
                         <td>{book.title}</td>
@@ -79,6 +91,14 @@ const Dashboard = () => {
                         <td>{book.category}</td>
                       </tr>
                     ))}
+
+                    {filteredBooks.length === 0 && (
+                      <tr>
+                        <td colSpan="3" style={{ textAlign: "center" }}>
+                          No books found matching "{filter}"
+                        </td>
+                      </tr>
+                    )}
                   </tbody>
                 </table>
               </div>
