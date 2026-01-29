@@ -18,7 +18,7 @@ try {
     const data = await response.json();
 
     if (response.status === 401) {
-        logout();
+        logoutUser();
         throw new Error('Session expired. Please login again.');
     }
 
