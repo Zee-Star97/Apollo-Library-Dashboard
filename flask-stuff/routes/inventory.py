@@ -40,6 +40,8 @@ def list_books():
                   type: string
                 author:
                   type: string
+                category:
+                  type: string
         401:
             description: Unauthorised Access.
     """
@@ -49,12 +51,12 @@ def list_books():
     if book_id:
         book = Book.query.get(book_id)
         if book:
-            return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in books])
+            return jsonify([{'id': b.id, 'title': b.title, 'author': b.author, 'category': b.category_name} for b in books])
         return jsonify([]), 200
     
     #If a specific ID is not provided, all books are returned
     books = Book.query.all()
-    return jsonify([{'id': b.id, 'title': b.title, 'author': b.author} for b in books])
+    return jsonify([{'id': b.id, 'title': b.title, 'author': b.author, 'category': b.category_name} for b in books])
 
 
 #Creating another function to add books to the inventory

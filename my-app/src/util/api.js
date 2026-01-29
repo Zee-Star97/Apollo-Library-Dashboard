@@ -97,6 +97,7 @@ export const getProfile = async () => {
 // Function to logout a user
 export const logoutUser = () => {
   localStorage.removeItem('access_token');
+  console.log("Logging out user..")
   window.location.href = '/';
 };
 
