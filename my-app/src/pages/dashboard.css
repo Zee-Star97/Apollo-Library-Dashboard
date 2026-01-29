@@ -74,16 +74,16 @@ body {
   max-width: 300px;
   padding: 0.4rem 0.6rem;
   margin-bottom: 0.5rem;
-  border: 1px solid #ccc;
+  border: 1px solid #5d5252;
   border-radius: 4px;
 }
 
 .books-table-scroll {
   max-height: 250px;
   overflow-y: auto;
-  border: 1px solid #ccc;
+  border: 2px solid #5d5252;
   border-radius: 4px;
-  background-color: #fff;
+  background-color: #ffffff;
 }
 
 .books-table {
@@ -94,7 +94,7 @@ body {
 .books-table th,
 .books-table td {
   padding: 0.4rem 0.6rem;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #7a7171;
   text-align: left;
   font-size: 0.9rem;
 }
