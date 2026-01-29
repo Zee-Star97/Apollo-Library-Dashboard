@@ -49,7 +49,7 @@ const Dashboard = () => {
       <main>
         <div className="dashboard-content">
           <h1 className="dashboard-title">Welcome to your dashboard!</h1>
-          <button onClick={handleListBooks} className="books-button">Browse Books</button>
+          <button onClick={handleListBooks} className="books-button">{showBooks ? 'Hide Books' : 'Browse Books'}</button>
           {showBooks && (
             <div className="books-table-container">
               <input
