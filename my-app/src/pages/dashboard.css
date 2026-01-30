@@ -23,15 +23,15 @@ body {
 }
 
 .profile-button, .logout-button {
-  width: auto; /* UPDATED: Stop using 10%, let it size by text content */
-  min-width: 80px; /* Optional: Sets a minimum clickable size */
-  padding: 12px 30px; /* Adjust padding for a better look */
+  width: auto; 
+  min-width: 80px; 
+  padding: 12px 30px; 
   height: 41px;
   box-sizing: border-box; 
   background-color: rgb(119, 135, 184);
-  flex-shrink: 0; /* UPDATED: Prevents buttons from squishing */
-  white-space: nowrap; /* UPDATED: Keeps "Logout" on one line */
-  margin-left: 10px; /* Adds small space between the buttons */
+  flex-shrink: 0; 
+  white-space: nowrap; 
+  margin-left: 10px; 
 }
 
 .header-text {
