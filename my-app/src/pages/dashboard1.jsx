@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './dashboard.css';
+import './dashboard1.css';
 import { logoutUser, getInventoryItems, getProfile } from '../util/api';
 
 

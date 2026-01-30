@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom'; // For redirection
-import { loginRequest } from './util/api'; // Import the login API helper
+import { loginRequest, getProfile } from './util/api'; // Import the login API helper
 import './Login.css'; // Importing the styling for the page
-import bg from './assets/images/librarybg.jpg';
+import bg from './assets/images/librarybg.jpg'; // Importing the background image for login screen
 
 const Login = () => {
   const [email, setEmail] = useState(''); 
@@ -16,16 +16,32 @@ const Login = () => {
 
     try {
       // Calling the backend API request
-      const response = await loginRequest(email, password);
+      const loginResponse = await loginRequest(email, password);
 
       // If successful, stores the token before redirecting
-      if (response.ok) {
-        localStorage.setItem('access_token', response.data.token);
+      if (loginResponse.ok) {
+        localStorage.setItem('access_token', loginResponse.data.token);
+        const profileResponse = await getProfile();
         
-        navigate('/dashboard1');
+        if (profileResponse.ok) {
+            const { role } = profileResponse.data;
+
+            // 4. Role-based Redirection Logic
+            if (role === 'user') {
+                navigate('/dashboard1');
+            } else if (role === 'librarian') {
+                navigate('/dashboard2');
+            } else {
+                // An extra error case in the event of an erroneous role entry perhaps
+                setError('Error with role, please contact administrator'); 
+                localStorage.removeItem('access_token'); 
+            }
+        } else {
+            setError('Failed to retrieve user profile.');
+        }
       } 
       else {
-        setError(response.data.message || 'Login failed');
+        setError(loginResponse.data.message || 'Login failed');
       }
     } 
     
