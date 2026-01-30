@@ -4,10 +4,25 @@ from extensions import db
 from sqlalchemy.exc import IntegrityError
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
 import hashlib
+import datetime
 
 
 #Creating an authentication blueprint for reusability
 auth_bp = Blueprint('auth', __name__)
+
+
+#Creating a function for logging actions
+def log_activity(user_id, action_description):
+    timestamp = datetime.datetime.now().strftime("%d-%m-%Y, %H:%M:%S")
+    log_entry = f"[{timestamp}] User ID: {user_id} | Action: {action_description}\n"
+    
+    #Try block to save data to a log file
+    try:
+        with open("./log.txt", "a") as f:
+            f.write(log_entry)
+    except Exception as e:
+        print(f"Error writing to log: {e}")
+
 
 #Creating the route to register users, requiring their username, email, and password
 @auth_bp.route('/register', methods=['POST'])
@@ -137,10 +152,10 @@ def login():
         user = User.query.filter_by(email=data['email'], password=hashed_pw).first()
         if user:
             token = create_access_token(identity=str(user.id), additional_claims={'role': str(user.role)})
+            log_activity(user.id, "User Logged In successfully")
             return jsonify(token=token), 200
         return jsonify(message='Invalid credentials'), 401
     return jsonify(message="Credentials Incomplete"), 400
-
 
 
 #Creating a route that allows users to retrieve their own profile data
@@ -185,4 +200,5 @@ def profile():
 
     if not user:
         return jsonify("User not found"), 404
+    log_activity(user_id, "User Profile Accessed")
     return jsonify(username=user.username, email=user.email,role=user.role), 200

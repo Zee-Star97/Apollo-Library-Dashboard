@@ -1,0 +1,2 @@
+[30-01-2026, 19:01:25] User ID: 2 | Action: User Logged In successfully
+[30-01-2026, 19:01:25] User ID: 2 | Action: User Profile Accessed
