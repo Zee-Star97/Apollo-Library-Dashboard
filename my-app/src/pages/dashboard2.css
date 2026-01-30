@@ -257,3 +257,23 @@ button:hover {
   font-size: 0.9rem;
   font-weight: 500;
 }
+
+.popup-label2 {
+  display: block;
+  margin-bottom: 5px;
+  color: #73777b;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.popup-input2 {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  background-color: #303134; 
+  border: 1px solid #5f6368;
+  border-radius: 4px;
+  color: #a0a5ae; 
+  box-sizing: border-box;
+  font-size: 1rem;
+}

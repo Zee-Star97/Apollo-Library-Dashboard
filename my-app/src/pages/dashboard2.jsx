@@ -75,11 +75,6 @@ const DeleteBookPopup = ({ onClose, refreshBooks }) => {
       return;
     }
 
-    // Warning to confirm deletion
-    if (!window.confirm(`Are you sure you want to delete "${title || 'this book'}"?`)) {
-      return;
-    }
-
     // Try block to remove book from database
     try {
       const response = await deleteInventoryItem(bookId);
@@ -119,27 +114,27 @@ const DeleteBookPopup = ({ onClose, refreshBooks }) => {
             placeholder="Enter ID of book to delete"
           />
 
-          <label className="popup-label">Title</label>
+          <label className="popup-label2">Title</label>
           <input 
-            className="popup-input" 
+            className="popup-input2" 
             value={title} 
             readOnly // All data fields are just for verification, so they are set to read only 
             style={{ opacity: 0.7, cursor: 'not-allowed' }}
             placeholder="Title will appear here..."
           />
 
-          <label className="popup-label">Author</label>
+          <label className="popup-label2">Author</label>
           <input 
-            className="popup-input" 
+            className="popup-input2" 
             value={author} 
             readOnly 
             style={{ opacity: 0.7, cursor: 'not-allowed' }}
             placeholder="Author will appear here..."
           />
 
-          <label className="popup-label">Category</label>
+          <label className="popup-label2">Category</label>
           <input 
-            className="popup-input" 
+            className="popup-input2" 
             value={category} 
             readOnly 
             style={{ opacity: 0.7, cursor: 'not-allowed' }}
