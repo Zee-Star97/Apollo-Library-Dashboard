@@ -26,6 +26,113 @@ const ProfilePopup = ({ userData, onClose }) => {
 };
 
 
+// This block of code is for the Update Book popup and functionality
+const UpdateBookPopup = ({ onClose, refreshBooks }) => {
+  const [bookId, setBookId] = useState('');
+  const [title, setTitle] = useState('');
+  const [author, setAuthor] = useState('');
+  const [category, setCategory] = useState('');
+
+  const handleSubmit = async () => {
+    // Making sure a book id is provided
+    if (!bookId) {
+      alert("Please enter a Book ID to update.");
+      return;
+    }
+
+    // Individually passing item data components, as some can be left blank
+    const itemData = {};
+    if (title) itemData.title = title;
+    if (author) itemData.author = author;
+    if (category) itemData.category_name = category;
+
+    // Warning if no updates are provided
+    if (Object.keys(itemData).length === 0) {
+        alert("Please fill in at least one field to update.");
+        return;
+    }
+
+    // Try block to update database
+    try {
+      const response = await updateInventoryItem(bookId, itemData);
+
+      if (response.ok) {
+        console.log("Book updated successfully");
+        // Immediately refreshing book list
+        if (refreshBooks) 
+            refreshBooks(); 
+        onClose(); 
+      } 
+      
+      else {
+        console.error("Failed to update book");
+        alert("Failed to update book. Please check the ID and try again.");
+      }
+
+    } catch (err) {
+      console.error('Error updating book', err);
+      alert("An error occurred while updating the book.");
+    }
+  };
+
+  return (
+    <div className="popup-overlay">
+      <div className="popup-content">
+        <div className="popup-header">
+          <h2>Update Book</h2>
+        </div>
+        {/* All of the input fields for the popup */}
+        <div className="popup-details">
+
+          <label className="popup-label">Book ID <span style={{fontSize:'0.8em', color:'#888'}}>(Required)</span></label>
+          <input 
+            className="popup-input" 
+            value={bookId} 
+            type="number"
+            onChange={(e) => setBookId(e.target.value)}
+            placeholder="Enter ID of book to update"
+          />
+
+          <label className="popup-label">New Title</label>
+          <input 
+            className="popup-input" 
+            value={title} 
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Enter new title (optional)"
+          />
+
+          <label className="popup-label">New Author</label>
+          <input 
+            className="popup-input" 
+            value={author} 
+            onChange={(e) => setAuthor(e.target.value)}
+            placeholder="Enter new author (optional)"
+          />
+
+          <label className="popup-label">New Category</label>
+          <input 
+            className="popup-input" 
+            value={category} 
+            onChange={(e) => setCategory(e.target.value)}
+            placeholder="Enter new category (optional)"
+          />
+
+        </div>
+        <div style={{display: 'flex', justifyContent: 'flex-end', gap: '10px'}}>
+            <button className="popup-done-button" style={{backgroundColor: '#5f6368'}} onClick={onClose}>
+              Cancel
+            </button>
+            <button className="popup-done-button" onClick={handleSubmit}>
+              Update
+            </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+
 // This block of code is to create the Add Book popup and functionality
 const AddBookPopup = ({ onClose, refreshBooks }) => {
   const [title, setTitle] = useState('');
@@ -124,8 +231,11 @@ const Dashboard = () => {
   const [userData, setUserData] = useState(null);
   const [showProfilePopup, setShowProfilePopup] = useState(false);
   
-  // States for Add Book popup
+  // State for Add Book popup
   const [showAddBookPopup, setShowAddBookPopup] = useState(false);
+
+  // State for Update Book popup
+  const [showUpdateBookPopup, setShowUpdateBookPopup] = useState(false);
 
   const handleListBooks = async () => {
     // Handler for displaying books
@@ -195,11 +305,13 @@ const Dashboard = () => {
         <div className="dashboard-content">
           <h1 className="dashboard-title">Welcome to your dashboard!</h1>
            <div className="button-row">
+
+                {/* onClick Handler for Browse Books button */}
                 <button onClick={handleListBooks} className="action-button">
                   {showBooks ? 'Hide Books' : 'Browse Books'}
                 </button>
                 
-                {/* CHANGE 4: Connect the OnClick handler */}
+                {/* onClick handler for Add Book button */}
                 <button 
                   className="action-button" 
                   onClick={() => setShowAddBookPopup(true)}
@@ -207,7 +319,15 @@ const Dashboard = () => {
                   Add Book
                 </button>
 
-                <button className="action-button">Update Book</button>
+                {/* onClick handler for Update Book button */}
+                <button 
+                  className="action-button"
+                  onClick={() => setShowUpdateBookPopup(true)}
+                >
+                  Update Book
+                </button>
+
+
                 <button className="action-button">Delete Book</button>
             </div>
 
@@ -255,15 +375,23 @@ const Dashboard = () => {
         </div>
       </main>
 
-      {/* Render Profile Popup */}
+      {/* Rendering the Profile Popup */}
       {showProfilePopup && (
         <ProfilePopup userData={userData} onClose={closePopup} />
       )}
 
-      {/* Render Add Book Popup */}
+      {/* Rendering the Add Book Popup */}
       {showAddBookPopup && (
         <AddBookPopup 
             onClose={() => setShowAddBookPopup(false)} 
+            refreshBooks={showBooks ? fetchBooks : null} 
+        />
+      )}
+
+      {/* Rendering the Update Book popup */}
+      {showUpdateBookPopup && (
+        <UpdateBookPopup 
+            onClose={() => setShowUpdateBookPopup(false)} 
             refreshBooks={showBooks ? fetchBooks : null} 
         />
       )}
