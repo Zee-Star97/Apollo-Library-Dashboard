@@ -120,7 +120,7 @@ def add_book():
 
 
 #Creating a route to delete books
-@inventory_bp.route('/inventory/books/<int:id>', methods=['DELETE'])
+@inventory_bp.route('/books/<int:id>', methods=['DELETE'])
 @jwt_required()
 def delete_book(id):
     """
