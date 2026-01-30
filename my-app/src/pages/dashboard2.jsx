@@ -394,7 +394,7 @@ const Dashboard = () => {
   const handleProfile = async () => {
     console.log("Retrieving profile");
     try {
-      const response = await getProfile();
+      const response = await getProfile(true);
       if (response.ok) {
         setUserData(response.data);
         setShowProfilePopup(true);

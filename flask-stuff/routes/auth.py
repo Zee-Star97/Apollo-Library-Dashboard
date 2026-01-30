@@ -146,15 +146,30 @@ def login():
                         type: string
                         example: "Email or password was not provided"
     """
+    #Recording given data
     data = request.get_json()
+
+    #Making sure both inputs are given
     if data.get('email') and data.get('password'):
+        
+        #Hashing the password before saving it
         hashed_pw = hashlib.sha256(data['password'].encode()).hexdigest()
+
+        #Retrieving user details
         user = User.query.filter_by(email=data['email'], password=hashed_pw).first()
         if user:
+            
+            #Creating the Authorisation Access Token for the user
             token = create_access_token(identity=str(user.id), additional_claims={'role': str(user.role)})
+
+            #Logging the user action
             log_activity(user.id, "User logged in.")
             return jsonify(token=token), 200
+        
+        #Returning an error code if credentials are not correct
         return jsonify(message='Invalid credentials'), 401
+    
+    #Returning a different error if credentials were not both provided
     return jsonify(message="Credentials Incomplete"), 400
 
 
@@ -195,10 +210,18 @@ def profile():
       401:
         description: Missing or invalid token
     """
+    #Retrieving user details
     user_id = get_jwt_identity()
     user = User.query.get(user_id)
 
+    #Returning error code if no user found
     if not user:
         return jsonify("User not found"), 404
-    log_activity(user_id, "User accessed profile")
+    
+    # A conditional parameter that prevents double logging during login procedure
+    should_log = request.args.get('log') == 'true'
+    if should_log:
+      log_activity(user_id, "User accessed profile")
+
+    #Returning the user's details for the profile
     return jsonify(username=user.username, email=user.email,role=user.role), 200
