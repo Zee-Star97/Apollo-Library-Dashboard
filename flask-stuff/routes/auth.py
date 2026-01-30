@@ -152,7 +152,7 @@ def login():
         user = User.query.filter_by(email=data['email'], password=hashed_pw).first()
         if user:
             token = create_access_token(identity=str(user.id), additional_claims={'role': str(user.role)})
-            log_activity(user.id, "User Logged In successfully")
+            log_activity(user.id, "User logged in.")
             return jsonify(token=token), 200
         return jsonify(message='Invalid credentials'), 401
     return jsonify(message="Credentials Incomplete"), 400
@@ -200,5 +200,5 @@ def profile():
 
     if not user:
         return jsonify("User not found"), 404
-    log_activity(user_id, "User Profile Accessed")
+    log_activity(user_id, "User accessed profile")
     return jsonify(username=user.username, email=user.email,role=user.role), 200

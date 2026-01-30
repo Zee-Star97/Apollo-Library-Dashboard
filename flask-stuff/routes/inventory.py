@@ -1,7 +1,8 @@
 from flask import Blueprint, request, jsonify
 from extensions import db
 from models.book import Book
-from flask_jwt_extended import jwt_required, get_jwt
+from flask_jwt_extended import jwt_required, get_jwt, get_jwt_identity
+from .auth import log_activity
 
 #Creating a blueprint for inventory routes
 inventory_bp = Blueprint('inventory', __name__)
@@ -109,13 +110,20 @@ def add_book():
       401:
         description: Unauthorised Access - Invalid or missing JWT token
     """
+    #Validating role
     claims = get_jwt()
     if claims.get('role') != 'librarian':
         return jsonify(message='Forbidden'), 403
+    
+    #Adding book to database
     data = request.get_json()
     book = Book(title=data['title'], author=data['author'], category_name=data['category_name'])
     db.session.add(book)
     db.session.commit()
+
+    #Logging user action
+    user_id = get_jwt_identity()
+    log_activity(user_id, "User added a book.")
     return jsonify(message='Book added'), 201
 
 
@@ -161,19 +169,29 @@ def delete_book(id):
       401:
         description: Unauthorised Access - Invalid or missing JWT token
     """
+    #Validating role
     claims = get_jwt()
     if claims.get('role') != 'librarian':
         return jsonify(message='Forbidden'), 403
     
+    #Validating book
     book = Book.query.get(id)
     if not book:
         return jsonify({"message": "Book not found"}), 404
     
+    
     try:
+        #Deleting book from database
         db.session.delete(book)
         db.session.commit()
+
+        #Logging user action before returning success
+        user_id = get_jwt_identity()
+        log_activity(user_id, "User deleted a book.")
         return jsonify({"message": f"Book {id} deleted successfully"}), 200
+    
     except Exception as e:
+        #Reversing changes if error encountered
         db.session.rollback()
         return jsonify({"error": str(e)}), 500
 
@@ -235,23 +253,32 @@ def update_book(id):
       500:
         description: Internal server error
     """
-    
+    #Validating role
     claims = get_jwt()
     if claims.get('role') != 'librarian':
         return jsonify(message='Forbidden'), 403
     
+    #Validating book
     book = Book.query.get(id)
     if not book:
         return jsonify(message='Book not found'), 404
     data = request.get_json()
 
+    #Recording book data
     book.title = data.get('title', book.title)
     book.author = data.get('author', book.author)
     book.category_name = data.get('category_name', book.category_name)
 
     try:
         db.session.commit()
+
+        #Logging user action
+        user_id = get_jwt_identity()
+        log_activity(user_id, "User updated a book.")
+
         return jsonify(message=f'Book {id} updated successfully'), 200
+    
     except Exception as e:
+        #Reversing changes if error encountered
         db.session.rollback()
         return jsonify({"error": str(e)}), 500

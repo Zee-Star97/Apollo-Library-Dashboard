@@ -1,2 +1,8 @@
 [30-01-2026, 19:01:25] User ID: 2 | Action: User Logged In successfully
 [30-01-2026, 19:01:25] User ID: 2 | Action: User Profile Accessed
+[30-01-2026, 19:26:05] User ID: 2 | Action: User logged in.
+[30-01-2026, 19:26:05] User ID: 2 | Action: User Profile Accessed
+[30-01-2026, 19:26:32] User ID: 2 | Action: User added a book.
+[30-01-2026, 19:26:50] User ID: 2 | Action: User updated a book.
+[30-01-2026, 19:26:59] User ID: 2 | Action: User deleted a book.
+[30-01-2026, 19:27:02] User ID: 2 | Action: User Profile Accessed
