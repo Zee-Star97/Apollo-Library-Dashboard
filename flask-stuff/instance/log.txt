@@ -9,3 +9,12 @@
 [30-01-2026, 19:48:44] User ID: 2 | Action: User logged in.
 [30-01-2026, 19:49:33] User ID: 1 | Action: User logged in.
 [30-01-2026, 19:51:24] User ID: 2 | Action: User logged in.
+[30-01-2026, 20:09:58] User ID: 2 | Action: User logged in.
+[30-01-2026, 20:10:53] User ID: 2 | Action: User added a book.
+[30-01-2026, 20:15:07] User ID: 2 | Action: User logged in.
+[30-01-2026, 20:15:31] User ID: 2 | Action: User logged in.
+[30-01-2026, 20:15:38] User ID: 2 | Action: User logged in.
+[30-01-2026, 20:15:48] User ID: 2 | Action: User logged in.
+[30-01-2026, 20:21:28] User ID: 2 | Action: User logged in.
+[30-01-2026, 20:21:38] User ID: 2 | Action: User deleted a book.
+[30-01-2026, 20:21:40] User ID: 2 | Action: User accessed profile

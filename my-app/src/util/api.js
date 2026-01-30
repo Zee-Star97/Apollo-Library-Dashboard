@@ -90,9 +90,10 @@ export const isAuthenticated = () => {
     return !!localStorage.getItem('access_token');
 };
 
-
+// The dynamic function for retrieving profile information 
 export const getProfile = async (log = false) => {
-    return apiRequest('/auth/profile', { method: 'GET' });
+    const endpoint = log ? '/auth/profile?log=true' : '/auth/profile';
+    return apiRequest(endpoint, { method: 'GET' });
 };
 
 // Function to logout a user

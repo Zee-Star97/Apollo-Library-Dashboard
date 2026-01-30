@@ -18,7 +18,7 @@ def log_activity(user_id, action_description):
     
     #Try block to save data to a log file
     try:
-        with open("./log.txt", "a") as f:
+        with open("./instance/log.txt", "a") as f:
             f.write(log_entry)
     except Exception as e:
         print(f"Error writing to log: {e}")
