@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import './dashboard2.css';
-import { logoutUser, getInventoryItems, getProfile } from '../util/api';
+import './dashboard2.css'; // Importing the styling for the page
+import { logoutUser, getInventoryItems, getProfile, createInventoryItem, updateInventoryItem, deleteInventoryItem } from '../util/api'; // Importing necessary APIs for functions
 
 
 // This block of code is to create a popup window for the profile button
@@ -25,51 +25,142 @@ const ProfilePopup = ({ userData, onClose }) => {
   );
 };
 
+
+// This block of code is to create the Add Book popup and functionality
+const AddBookPopup = ({ onClose, refreshBooks }) => {
+  const [title, setTitle] = useState('');
+  const [author, setAuthor] = useState('');
+  const [category, setCategory] = useState('');
+
+  const handleSubmit = async () => {
+    // Checking that input is provided
+    if (!title || !author || !category) {
+      alert("Please fill in all fields");
+      return;
+    }
+
+    // Try block to attempt to add book to database
+    try {
+      const bookData = { 
+        title, 
+        author, 
+        category_name: category 
+      };
+      
+      const response = await createInventoryItem(bookData);
+
+      if (response.ok) {
+        console.log("Book added successfully");
+        // Refreshing the books immediately
+        if(refreshBooks) 
+            refreshBooks(); 
+        onClose(); 
+      } 
+
+      else {
+        console.error("Failed to add book");
+        alert("Failed to add book. Please try again.");
+      }
+
+    } catch (err) {
+      console.error('Error adding book', err);
+    }
+  };
+
+  return (
+    <div className="popup-overlay">
+      <div className="popup-content">
+        <div className="popup-header">
+          <h2>Add New Book</h2>
+        </div>
+        <div className="popup-details">
+          
+          <label className="popup-label">Title</label>
+          <input 
+            className="popup-input" 
+            value={title} 
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Enter book title"
+          />
+
+          <label className="popup-label">Author</label>
+          <input 
+            className="popup-input" 
+            value={author} 
+            onChange={(e) => setAuthor(e.target.value)}
+            placeholder="Enter author name"
+          />
+
+          <label className="popup-label">Category</label>
+          <input 
+            className="popup-input" 
+            value={category} 
+            onChange={(e) => setCategory(e.target.value)}
+            placeholder="Enter category (e.g. Fiction)"
+          />
+
+        </div>
+        {/* Adding both the Done button and a Cancel button */}
+        <div style={{display: 'flex', justifyContent: 'flex-end', gap: '10px'}}>
+            <button className="popup-done-button" style={{backgroundColor: '#5f6368'}} onClick={onClose}>
+              Cancel
+            </button>
+            <button className="popup-done-button" onClick={handleSubmit}>
+              Done
+            </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Dashboard = () => {
-  
   // Handlers for button actions
   const [showBooks, setShowBooks] = useState(false);
   const [books, setBooks] = useState([]);
   const [filter, setFilter] = useState('');
 
+  // States for Profile popup
   const [userData, setUserData] = useState(null);
   const [showProfilePopup, setShowProfilePopup] = useState(false);
+  
+  // States for Add Book popup
+  const [showAddBookPopup, setShowAddBookPopup] = useState(false);
 
   const handleListBooks = async () => {
-    // Checks if the table is already active
+    // Handler for displaying books
     if (showBooks) {
       setShowBooks(false);
-    return;
+      return;
     }
+    await fetchBooks();
+    setShowBooks(true);
+  };
 
-    // Try block to catch errors
+  // Function to explicitly fetch data
+  const fetchBooks = async () => {
     try {
       console.log("Retrieving book list");
       const response = await getInventoryItems();
-    
-      // Only continuing if response received
       if (response.ok) {
         setBooks(response.data);
-        setShowBooks(true);
       } else {
         console.error("Failed to retrieve books");
       }
     } catch (err) {
-    console.error('Error fetching books', err);
+      console.error('Error fetching books', err);
     }
-  };
+  }
 
-  // Function for the profile button
+  // Function to retrieve user profile data
   const handleProfile = async () => {
     console.log("Retrieving profile");
     try {
       const response = await getProfile();
-
       if (response.ok) {
         setUserData(response.data);
         setShowProfilePopup(true);
-      } 
-      else {
+      } else {
         console.error("Failed to retrieve profile.");
       }
     } catch (err) {
@@ -77,7 +168,7 @@ const Dashboard = () => {
     }
   };
 
-  // Function to close the popup
+  // Closing profile popup
   const closePopup = () => {
     setShowProfilePopup(false);
     setUserData(null);
@@ -86,28 +177,40 @@ const Dashboard = () => {
   // Logic to filter books based on user search input
   const searchFilter = filter.toLowerCase();
   const filteredBooks = books.filter((book) => {
-
     const matchTitle = book.title?.toLowerCase().includes(searchFilter);
     const matchAuthor = book.author?.toLowerCase().includes(searchFilter);
     const matchCategory = book.category?.toLowerCase().includes(searchFilter);
-
     return matchTitle || matchAuthor || matchCategory;
   });
 
   return (
     <div>
-      {/* Top navigation header with Profile left, Logout right */}
       <header className="header-nav">
         <h1 className='header-text'>Streeling University Library</h1>
         <button onClick={handleProfile} className="profile-button">Profile</button>
         <button onClick={logoutUser} className="logout-button">Logout</button>
       </header>
 
-      {/* Main dashboard content */}
       <main>
         <div className="dashboard-content">
           <h1 className="dashboard-title">Welcome to your dashboard!</h1>
-          <button onClick={handleListBooks} className="books-button">{showBooks ? 'Hide Books' : 'Browse Books'}</button>
+           <div className="button-row">
+                <button onClick={handleListBooks} className="action-button">
+                  {showBooks ? 'Hide Books' : 'Browse Books'}
+                </button>
+                
+                {/* CHANGE 4: Connect the OnClick handler */}
+                <button 
+                  className="action-button" 
+                  onClick={() => setShowAddBookPopup(true)}
+                >
+                  Add Book
+                </button>
+
+                <button className="action-button">Update Book</button>
+                <button className="action-button">Delete Book</button>
+            </div>
+
           {showBooks && (
             <div className="books-table-container">
               <input
@@ -137,10 +240,9 @@ const Dashboard = () => {
                         <td>{book.category}</td>
                       </tr>
                     ))}
-
                     {filteredBooks.length === 0 && (
                       <tr>
-                        <td colSpan="3" style={{ textAlign: "center" }}>
+                        <td colSpan="4" style={{ textAlign: "center" }}>
                           No books found matching "{filter}"
                         </td>
                       </tr>
@@ -152,8 +254,18 @@ const Dashboard = () => {
           )}
         </div>
       </main>
+
+      {/* Render Profile Popup */}
       {showProfilePopup && (
         <ProfilePopup userData={userData} onClose={closePopup} />
+      )}
+
+      {/* Render Add Book Popup */}
+      {showAddBookPopup && (
+        <AddBookPopup 
+            onClose={() => setShowAddBookPopup(false)} 
+            refreshBooks={showBooks ? fetchBooks : null} 
+        />
       )}
     </div>
   );

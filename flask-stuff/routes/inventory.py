@@ -82,7 +82,7 @@ def add_book():
           required:
             - title
             - author
-            - category_id
+            - category_name
           properties:
             title:
               type: string
