@@ -6,3 +6,6 @@
 [30-01-2026, 19:26:50] User ID: 2 | Action: User updated a book.
 [30-01-2026, 19:26:59] User ID: 2 | Action: User deleted a book.
 [30-01-2026, 19:27:02] User ID: 2 | Action: User Profile Accessed
+[30-01-2026, 19:48:44] User ID: 2 | Action: User logged in.
+[30-01-2026, 19:49:33] User ID: 1 | Action: User logged in.
+[30-01-2026, 19:51:24] User ID: 2 | Action: User logged in.

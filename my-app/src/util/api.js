@@ -12,7 +12,7 @@ const config = {
     },
 };
 
-// Try block to catch errors and also check login status
+// Try block to check login status and catch errors
 try {
     const response = await fetch(url, config);
     const data = await response.json();
