@@ -2,7 +2,9 @@
 
 body {
   background: linear-gradient(218deg,rgba(222, 203, 155, 1) 25%, rgba(199, 193, 171, 1) 84%);
-  min-height: 100vh; /* Ensures full viewport coverage */
+  min-height: 100vh;
+  display: inline-block;
+  min-width: 100%;
 }
 
 .header-nav {
@@ -10,42 +12,38 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background: linear-gradient(306deg,rgba(128, 91, 6, 1) 25%, rgba(94, 71, 18, 1) 81%);
+  background: linear-gradient(167deg,rgba(102, 71, 36, 1) 31%, rgba(128, 102, 24, 1) 77%);
   border-bottom: 1px solid #dea13d;
   position: sticky;
-  height: 4rem;
+  flex-wrap: wrap;
+  min-width: max-content;
+  height: 4.5rem;
   top: 0;
   z-index: 100;
 }
 
-.logout-button {
-  margin-left: auto;
-  width: 10%;
-  padding: 14px 10px;
-  height: 41px;       
-  box-sizing: border-box;
-  background-color: rgb(119, 135, 184); 
-}
-
-.profile-button {
-  margin-left: 44rem;
-  width: 10%;
-  padding: 14px 10px;
-  height: 41px;         
+.profile-button, .logout-button {
+  width: auto; /* UPDATED: Stop using 10%, let it size by text content */
+  min-width: 80px; /* Optional: Sets a minimum clickable size */
+  padding: 12px 30px; /* Adjust padding for a better look */
+  height: 41px;
   box-sizing: border-box; 
-  background-color: rgb(119, 135, 184); 
+  background-color: rgb(119, 135, 184);
+  flex-shrink: 0; /* UPDATED: Prevents buttons from squishing */
+  white-space: nowrap; /* UPDATED: Keeps "Logout" on one line */
+  margin-left: 10px; /* Adds small space between the buttons */
 }
 
 .header-text {
   margin-right: auto;
   width: auto;
-  padding: 14px 10px;
   height: auto;  
   white-space: nowrap;  
   overflow: hidden;  
   text-overflow: ellipsis;
   font-weight: 900;
   color: rgb(130, 148, 200);
+  flex-shrink: 0;
 }
 
 .dashboard-content {
@@ -130,14 +128,9 @@ body {
 
 .dashboard-title {
   align-self: center;
-  font-size: 4cqb;
-  color:rgb(51, 64, 67)
-}
-
-.welcome-text {
-  align-self: center;
-  font-size: large;
-  color:rgb(88, 109, 115)
+  font-size: 2.5rem;
+  color:rgb(51, 64, 67);
+  flex-shrink: 0;
 }
 
 button:hover {
