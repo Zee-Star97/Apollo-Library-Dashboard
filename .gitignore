@@ -9,3 +9,6 @@ __pycache__/
 
 # Environment variables (secrets/passwords)
 .env
+
+# Dependencies 
+node_modules/
