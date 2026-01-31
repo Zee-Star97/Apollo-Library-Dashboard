@@ -3,7 +3,7 @@ from models.user import User
 from extensions import db
 from sqlalchemy.exc import IntegrityError
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
-import hashlib
+from werkzeug.security import generate_password_hash, check_password_hash
 import datetime
 
 
@@ -84,7 +84,7 @@ def register():
     role = data.get('role', 'user')
 
     #Hashing the user's password before it gets stored on the server
-    hashed_pw = hashlib.sha256(data['password'].encode()).hexdigest()
+    hashed_pw = generate_password_hash(data['password'])
 
     #Creating the user's model entry and entering it into the database
     user = User(username=data['username'], email=data['email'], password=hashed_pw, role=role)
@@ -151,13 +151,12 @@ def login():
 
     #Making sure both inputs are given
     if data.get('email') and data.get('password'):
-        
-        #Hashing the password before saving it
-        hashed_pw = hashlib.sha256(data['password'].encode()).hexdigest()
 
         #Retrieving user details
-        user = User.query.filter_by(email=data['email'], password=hashed_pw).first()
-        if user:
+        user = User.query.filter_by(email=data['email']).first()
+
+        #Validating that the provided password matches stored password through hashes
+        if user and check_password_hash(user.password, data['password']):
             
             #Creating the Authorisation Access Token for the user
             token = create_access_token(identity=str(user.id), additional_claims={'role': str(user.role)})
