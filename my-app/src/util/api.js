@@ -39,6 +39,24 @@ const getAuthHeader = () => {
     return token ? { 'Authorization': `Bearer ${token}` } : {};
 };
 
+// API function to register a user
+export const registerRequest = async (username, email, password, role) => {
+    const response = await fetch(`${API_BASE_URL}/auth/register`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ username, email, password, role }), 
+    });
+
+    const data = await response.json();
+    return {
+        ok: response.ok,
+        status: response.status,
+        data,
+    };
+};
+
 // API fetch to log in a user
 export const loginRequest = async (email, password) => {
     const response = await fetch(`${API_BASE_URL}/auth/login`, {
@@ -57,15 +75,17 @@ export const loginRequest = async (email, password) => {
     };
 };
 
-// API requests for inventory CRUD functions
+// API to retrieve book list details
 export const getInventoryItems = async () => {
     return apiRequest('/inventory/books', { method: 'GET' });
 };
 
+// API to retrieve a specific book's details
 export const getInventoryItem = async (id) => {
     return apiRequest(`/inventory/books?id=${id}`, { method: 'GET' });
 };
 
+// API to add a book's details to the database
 export const createInventoryItem = async (itemData) => {
     return apiRequest('/inventory/books', {
     method: 'POST',
@@ -73,6 +93,7 @@ export const createInventoryItem = async (itemData) => {
     });
 };
 
+// API to update an existing book's details
 export const updateInventoryItem = async (id, itemData) => {
     return apiRequest(`/inventory/books/${id}`, {
     method: 'PUT',
@@ -80,6 +101,7 @@ export const updateInventoryItem = async (id, itemData) => {
     });
 };
 
+// API to delete a specified book from the database
 export const deleteInventoryItem = async (id) => {
     return apiRequest(`/inventory/books/${id}`, { method: 'DELETE' });
 };

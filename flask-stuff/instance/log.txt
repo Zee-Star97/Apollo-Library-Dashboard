@@ -29,3 +29,4 @@
 [31-01-2026, 09:27:13] User ID: 2 | Action: User added a book.
 [31-01-2026, 09:28:19] User ID: 2 | Action: User added a book.
 [31-01-2026, 09:29:00] User ID: 2 | Action: User added a book.
+[31-01-2026, 10:02:01] User ID: 3 | Action: User logged in.

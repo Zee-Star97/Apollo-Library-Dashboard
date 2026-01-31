@@ -18,10 +18,10 @@ def log_activity(user_id, action_description):
     
     #Try block to save data to a log file
     try:
-        with open("./instance/log.txt", "a") as f:
-            f.write(log_entry)
+      with open("./instance/log.txt", "a") as f:
+        f.write(log_entry)
     except Exception as e:
-        print(f"Error writing to log: {e}")
+      print(f"Error writing to log: {e}")
 
 
 #Creating the route to register users, requiring their username, email, and password
@@ -80,21 +80,34 @@ def register():
     #Passing the entered data
     data = request.get_json()
 
-    #Passing the role parameter if given, else going back to default
-    role = data.get('role', 'user')
+    #Checking for the role parameter
+    input_role = data.get('role')
+
+    #If the role is not provided OR is passed as a blank string, default to user
+    if not input_role or input_role.strip() == "":
+      role = 'user'
+    else:
+      role = input_role.strip()
+
+    #Validating that the role is correct
+    if role not in ['user', 'librarian']:
+      return jsonify(message="Invalid role. Must be 'user' or 'librarian'"), 400
 
     #Hashing the user's password before it gets stored on the server
     hashed_pw = generate_password_hash(data['password'])
 
-    #Creating the user's model entry and entering it into the database
+    #Creating the user's model entry
     user = User(username=data['username'], email=data['email'], password=hashed_pw, role=role)
+
     try:
-        db.session.add(user)
-        db.session.commit()
-        return jsonify(message='User registered'), 201
+      #Adding user to database and returning success
+      db.session.add(user)
+      db.session.commit()
+      return jsonify(message='User registered'), 201
     except IntegrityError:
-        db.session.rollback()
-        return jsonify(message="Error: Username or email already in use"), 409
+      #If there is an error due to existing credentials, rollback and pass error
+      db.session.rollback()
+      return jsonify(message="Error: Username or email already in use"), 409
 
 
 #Creating a login route that takes users' email and password to verify

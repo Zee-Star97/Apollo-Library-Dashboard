@@ -1,7 +1,7 @@
 from extensions import db
-from models.book import Category
+from models.book import Category, Book
 
-#This file replenishes the Category list every time the database is set up anew
+#This file replenishes the Category and Book lists every time the database is set up anew
 
 def seed_categories():
     categories = ["Science", "History", "Biography", "Comic", "Thriller", "Fantasy", "Mystery", "Horror", "Fiction"]
@@ -14,5 +14,26 @@ def seed_categories():
             db.session.add(new_cat)
         
     db.session.commit()
-    print("Database seeding complete!")
+
+
+def seed_books():
+    book_titles = ["Internment", "Lord Loss", "Long Lankin"]
+    book_authors = ["Samira Ahmed", "Darren Shan", "Lindsey Barraclough"]
+    book_categories = ["Dystopian", "Horror", "Horror"]
+    
+    for title, author, category in zip(book_titles, book_authors, book_categories):
+        
+        # 1. Check if the book already exists using the current 'name' variable
+        existing_book = Book.query.filter_by(title=title, author=author).first()
+
+        if not existing_book:
+            # 2. Create the new book with all its attributes
+            new_book = Book(
+                title=title, 
+                author=author, 
+                category_name=category
+            )
+            db.session.add(new_book)
+        
+    db.session.commit()
 
