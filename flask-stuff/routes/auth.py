@@ -159,6 +159,10 @@ def login():
     #Recording given data
     data = request.get_json()
 
+    #Stripping the data clean
+    if data:
+      data = {k: (v.strip() if isinstance(v, str) else v) for k, v in data.items()}
+
     #Making sure both inputs are given
     if data.get('email') and data.get('password'):
 
