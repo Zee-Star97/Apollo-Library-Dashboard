@@ -15,11 +15,15 @@ const config = {
 // Try block to check login status and catch errors
 try {
     const response = await fetch(url, config);
-    const data = await response.json();
-
+    
     if (response.status === 401) {
         logoutUser();
         throw new Error('Session expired. Please login again.');
+    }
+
+    const data = await response.json();
+    if (!response.ok) {
+    throw new Error(data.message || `Request failed with status ${response.status}`);
     }
 
     return {

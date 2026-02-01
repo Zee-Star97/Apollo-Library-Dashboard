@@ -17,9 +17,9 @@ def seed_categories():
 
 
 def seed_books():
-    book_titles = ["Internment", "Lord Loss", "Long Lankin"]
-    book_authors = ["Samira Ahmed", "Darren Shan", "Lindsey Barraclough"]
-    book_categories = ["Dystopian", "Horror", "Horror"]
+    book_titles = ["Internment", "Lord Loss", "Long Lankin", "An Elephant in the Garden", "War Horse"]
+    book_authors = ["Samira Ahmed", "Darren Shan", "Lindsey Barraclough", "Michael Morpurgo", "Michael Morpurgo"]
+    book_categories = ["Dystopian", "Horror", "Horror", "Fiction", "Historical Fiction"]
     
     for title, author, category in zip(book_titles, book_authors, book_categories):
         
