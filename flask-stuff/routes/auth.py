@@ -80,14 +80,11 @@ def register():
     #Passing the entered data
     data = request.get_json()
 
-    #Checking for the role parameter
-    input_role = data.get('role')
+    #Stripping the data to make it clean
+    data = {k: (v.strip() if isinstance(v, str) else v) for k, v in data.items()}
 
-    #If the role is not provided OR is passed as a blank string, default to user
-    if not input_role or input_role.strip() == "":
-      role = 'user'
-    else:
-      role = input_role.strip()
+    #Changing role to default if not provided
+    role = data.get('role') or 'user'
 
     #Validating that the role is correct
     if role not in ['user', 'librarian']:
