@@ -77,8 +77,8 @@ pipeline {
           withSonarQubeEnv('SonarQube') {
             sh """
               ${scannerHome}/bin/sonar-scanner \
-                -Dsonar.projectKey=ccse_backend \
-                -Dsonar.sources=Back-End \
+                -Dsonar.projectKey=CCSE_Coursework \
+                -Dsonar.sources=flask-stuff \
                 -Dsonar.host.url=http://ccse-sonarqube:9000 \
                 -Dsonar.login=$SONAR_AUTH_TOKEN
             """
