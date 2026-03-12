@@ -41,3 +41,6 @@
 [01-02-2026, 14:12:22] User ID: 2 | Action: User logged in.
 [01-02-2026, 18:08:52] User ID: 2 | Action: User logged in.
 [01-02-2026, 18:08:54] User ID: 2 | Action: User accessed profile
+[01-02-2026, 18:18:32] User ID: 2 | Action: User logged in.
+[01-02-2026, 18:19:32] User ID: 1 | Action: User logged in.
+[02-02-2026, 15:09:44] User ID: 1 | Action: User logged in.
