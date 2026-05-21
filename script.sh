@@ -4,8 +4,8 @@
 set -e
 
 # Directory path variables
-BACKEND_DIR="./flask-stuff/"
-FRONTEND_DIR="./my-app/"
+BACKEND_DIR="./flask-stuff"
+FRONTEND_DIR="./my-app"
 
 # Function to clean up running processes on exit
 cleanup() {
@@ -32,7 +32,7 @@ trap cleanup SIGINT SIGTERM
 
 # Connecting to venv
 echo "Connecting to virtual environment"
-cd "$BACKEND_DIR../"
+cd "$BACKEND_DIR/../"
 source venv/bin/activate
 
 
