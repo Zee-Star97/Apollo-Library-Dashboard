@@ -32,7 +32,7 @@ trap cleanup SIGINT SIGTERM
 
 # Connecting to venv
 echo "Connecting to virtual environment"
-cd "$BACKEND_DIR/../"
+cd "$BACKEND_DIR../"
 source venv/bin/activate
 
 
