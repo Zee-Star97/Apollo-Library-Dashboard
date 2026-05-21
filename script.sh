@@ -4,8 +4,8 @@
 set -e
 
 # Directory path variables
-BACKEND_DIR="/home/csc/work/CCSE/ccse_coursework/flask-stuff/"
-FRONTEND_DIR="/home/csc/work/CCSE/ccse_coursework/my-app/"
+BACKEND_DIR="./flask-stuff/"
+FRONTEND_DIR="./my-app/"
 
 # Function to clean up running processes on exit
 cleanup() {
