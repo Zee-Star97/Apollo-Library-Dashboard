@@ -30,18 +30,21 @@ cleanup() {
 # Listening for a trap signal to trigger cleanup
 trap cleanup SIGINT SIGTERM
 
-
-# Connecting to venv
-echo "Connecting to virtual environment"
-cd "$BACKEND_DIR/../"
-source venv/bin/activate
-
-
 # Starting Python-Flask backend
 echo "Starting Python backend..."
 cd "$BASE_DIR/$BACKEND_DIR"
 python3 app.py &
 BACKEND_PID=$!
+
+# Connecting to venv
+echo "Connecting to virtual environment"
+python3 -m venv venv
+source venv/bin/activate
+
+# Installing python dependencies
+if [ -f "requirements.txt" ]; then
+    pip install -r requirements.txt
+fi
 
 # Adding a delay to ensure proper startup
 sleep 2
