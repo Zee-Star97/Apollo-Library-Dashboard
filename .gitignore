@@ -3,12 +3,9 @@
 venv/
 env/
 
-# Python cache (compiled files)
+# Python cache
 __pycache__/
 *.py[cod]
 
-# Environment variables (secrets/passwords)
+# Environment variables
 .env
-
-# Dependencies 
-node_modules/
