@@ -41,6 +41,8 @@ if [ -f "requirements.txt" ]; then
 fi
 
 # Installing React dependencies
+echo "Installing necessary packages..."
+cd "$BASE_DIR/$FRONTEND_DIR"
 if [ -f "package.json" ]; then
     npm install --no-audit --no-fund --quiet
 fi
