@@ -4,8 +4,9 @@
 set -e
 
 # Directory path variables
-BACKEND_DIR="./flask-stuff"
-FRONTEND_DIR="./my-app"
+BASE_DIR=$(pwd)
+BACKEND_DIR="flask-stuff"
+FRONTEND_DIR="my-app"
 
 # Function to clean up running processes on exit
 cleanup() {
@@ -38,7 +39,7 @@ source venv/bin/activate
 
 # Starting Python-Flask backend
 echo "Starting Python backend..."
-cd "$BACKEND_DIR"
+cd "$BASE_DIR/$BACKEND_DIR"
 python3 app.py &
 BACKEND_PID=$!
 
@@ -47,8 +48,8 @@ sleep 2
 
 # Starting React front-end 
 echo "Starting Front-end..."
-cd "$FRONTEND_DIR"
-npm start &
+cd "$BASE_DIR/$FRONTEND_DIR"
+BROWSER=none CI=true npm start &
 FRONTEND_PID=$!
 
 # Notifying when services are ready
