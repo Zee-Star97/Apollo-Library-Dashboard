@@ -35,9 +35,14 @@ echo "Connecting to virtual environment"
 python3 -m venv venv
 source venv/bin/activate
 
-# Installing python dependencies
+# Installing Python dependencies
 if [ -f "requirements.txt" ]; then
     pip install -qq -r requirements.txt
+fi
+
+# Installing React dependencies
+if [ -f "package.json" ]; then
+    npm install --no-audit --no-fund --quiet
 fi
 
 # Starting Python-Flask backend
