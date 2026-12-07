@@ -47,3 +47,5 @@
 [07-12-2026, 07:55:31] User ID: 1 | Action: User logged in.
 [07-12-2026, 07:56:29] User ID: 2 | Action: User logged in.
 [07-12-2026, 07:56:38] User ID: 2 | Action: User accessed profile
+[07-12-2026, 12:19:12] User ID: 3 | Action: User logged in.
+[07-12-2026, 12:19:31] User ID: 2 | Action: User logged in.

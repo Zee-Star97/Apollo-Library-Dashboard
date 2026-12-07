@@ -12,6 +12,3 @@ __pycache__/
 
 # Dependencies
 node_modules/
-
-# Log file
-flask-stuff/instance/log.txt
