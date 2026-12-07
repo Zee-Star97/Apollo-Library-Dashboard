@@ -23,11 +23,11 @@ def seed_books():
     
     for title, author, category in zip(book_titles, book_authors, book_categories):
         
-        # 1. Check if the book already exists using the current 'name' variable
+        # Checking if the book already exists
         existing_book = Book.query.filter_by(title=title, author=author).first()
 
         if not existing_book:
-            # 2. Create the new book with all its attributes
+            # Creating the new book with all its attributes
             new_book = Book(
                 title=title, 
                 author=author, 

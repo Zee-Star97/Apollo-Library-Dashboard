@@ -1,11 +1,6 @@
-# CCSE_Coursework
+## Description
 
-## 5616032
-
-
-## Contents
-
-This project contains two directories of code within the parent directory: 'my-app/' - which represents the frontend, and 'flask-stuff' - which represents the backend. Also included are the package files, along with the requirements file. The package files list the dependencies needed for the React project, and can be installed via "npm install" inside the parent project directory. The requirements.txt file lists the packages needed by the code files for the backend, and can be installed via "pip install -r requirements.txt" in the parent directory. It is advised to create a virtual environment first. For convenience, the database will be automatically seeded with some example books upon setup. Users, however, will need to be registered. 
+This project contains a dashboard for users of a library management system. Student users are able to browse books and view their profile, while librarian 
 
 Note: The repository currently includes an already existing instance folder, meaning that the database already has entries for some users, and that the log.txt file already contains a history of logs from its last reset. These can be deleted for a fresh reset. Otherwise, the existing user details can be used for quick login (user1@example.com, securepass1; librarian1@example.com, securepass1; user2@example.com, securepass1). 
 
