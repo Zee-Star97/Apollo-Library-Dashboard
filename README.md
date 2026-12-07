@@ -2,6 +2,12 @@
 
 This project contains a dashboard for users of a library management system. Student users are able to browse books and view their profile, while librarian accounts have greater functionality such as adding and deleting books. 
 
+## Requirements
+
+The project requires a number of dependencies to function correctly. Ensure that pip, npm, and Nodejs are installed on the system. Run 'pip install -r requirements.txt' in the flask-stuff directory, and 'npm install' in the my-app directory. This should install all the packages needed. 
+
+## User Login
+
 Existing user details are included in the database and can be used for quick login (user1@example.com, securepass1; librarian1@example.com, securepass1; user2@example.com, securepass1). Provided user details and logs can be removed by deleting the files in flask-stuff/instance/.
 
 
