@@ -4,7 +4,7 @@ This project contains a dashboard for users of a library management system. Stud
 
 ## Requirements
 
-The project requires a number of dependencies to function correctly. Ensure that pip, npm, and Nodejs are installed on the system. Run 'pip install -r requirements.txt' in the flask-stuff directory, and 'npm install' in the my-app directory. This should install all the packages needed. 
+The project requires a number of dependencies to function correctly. Ensure that pip, npm, and Nodejs are installed on the system. The script should automatically install the dependencies that are missing. 
 
 ## User Login
 
